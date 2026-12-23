@@ -162,6 +162,7 @@
       padding: 8px 12px;
       font-size: 12px;
       margin-top: 10px;
+      flex-wrap: wrap;
     }
     .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .links a {
@@ -207,7 +208,6 @@
     }
     nav.bottom button.active { color: var(--accent); background: var(--accent-soft); }
     .small { font-size: 12px; color: var(--muted); line-height: 1.5; }
-    .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #eef1f7; color: #343b4e; }
   </style>
 </head>
@@ -309,10 +309,10 @@
         <div class="grid2">
           <input id="newCityName" placeholder="도시 이름 (예: 나트랑)" />
           <select id="newCityLang">
-            <option value="vi">베트남어 (공통 팩)</option>
-            <option value="ja">일본어 (공통 팩)</option>
-            <option value="th">태국어 (공통 팩)</option>
             <option value="en">영어 (공통 팩)</option>
+            <option value="ja">일본어 (공통 팩)</option>
+            <option value="vi">베트남어 (공통 팩)</option>
+            <option value="th">태국어 (공통 팩)</option>
             <option value="zh-TW">중국어 번체 (공통 팩)</option>
             <option value="zh-CN">중국어 간체 (공통 팩)</option>
             <option value="yue">광둥어 (공통 팩)</option>
@@ -325,7 +325,7 @@
             <option value="pt">포르투갈어 (공통 팩)</option>
           </select>
         </div>
-        <input id="newCityTip" placeholder="여행 팁/문화 한 줄 요약" />
+        <textarea id="newCityTip" style="min-height:70px;" placeholder="여행 팁/문화 (줄바꿈으로 여러 개 넣으면 문장마다 바뀝니다)"></textarea>
         <button id="addCityBtn" class="primary" style="width:100%; margin-top:8px;">도시 추가하기</button>
       </div>
 
@@ -345,7 +345,7 @@
       <div class="card" style="margin-top:12px;">
         <div class="meta"><span class="tag">JSON 가져오기 / 내보내기</span></div>
         <p class="small">다른 AI나 메모장에서 만든 도시/문장 JSON을 붙여넣어 확장하거나, 내 기록을 백업할 수 있습니다.</p>
-        <textarea id="jsonBox" placeholder='{"cities":[{"name":"후에","lang":"vi","tip":"왕궁 관람 시 복장 주의"}],"phrases":{"vi":[{"scene":"식당","ko":"덜 맵게 해주세요","target":"Làm ơn ít cay hơn","kor":"람 언 잇 까이 헌","nuance":"현지 식당 주문"}]}}'></textarea>
+        <textarea id="jsonBox" placeholder='{"cities":[{"name":"후에","lang":"vi","tips":["왕궁 관람 시 복장 주의","자전거·도보 동선 추천"]}],"phrases":{"vi":[{"scene":"식당","ko":"덜 맵게 해주세요","target":"Làm ơn ít cay hơn","kor":"람 언 잇 까이 헌","nuance":"현지 식당 주문"}]}}'></textarea>
         <div class="controls">
           <button id="importJsonBtn" class="primary">JSON 가져오기</button>
           <button id="exportJsonBtn" class="ghost">데이터 복사/내보내기</button>
@@ -365,6 +365,16 @@
   <script>
     // 1. 공통 언어 팩 (실생활 여행 회화 위주)
     const BASE_PHRASES = {
+      en: [
+        { scene: "식당", ko: "물 좀 주실 수 있나요?", target: "Could we get some tap water, please?", kor: "쿠드 위 겟 썸 탭 워터 플리즈", nuance: "식당에서 가장 흔한 요청" },
+        { scene: "식당", ko: "따로 계산할 수 있나요?", target: "Can we split the bill?", kor: "캔 위 스플릿 더 빌", nuance: "일행과 더치페이할 때" },
+        { scene: "숙소", ko: "얼리 체크인 되나요?", target: "Is early check-in available?", kor: "이즈 얼리 체크인 어베일러블", nuance: "도착이 일찍 됐을 때" },
+        { scene: "쇼핑", ko: "다른 사이즈 있나요?", target: "Do you have this in another size?", kor: "두 유 해브 디스 인 어나더 사이즈", nuance: "매장 직원에게 문의" },
+        { scene: "교통", ko: "이 버스 공항 가나요?", target: "Does this bus go to the airport?", kor: "더즈 디스 버스 고 투 디 에어포트", nuance: "정류장 확인" },
+        { scene: "카페", ko: "아이스로 주시겠어요?", target: "Can I get that iced?", kor: "캔 아이 겟 댓 아이스드", nuance: "커피·음료 주문" },
+        { scene: "소통", ko: "조금만 천천히 말해 주실래요?", target: "Could you speak a bit slower?", kor: "쿠드 유 스피크 어 빗 슬로워", nuance: "안내·주문 시 필수" },
+        { scene: "길찾기", ko: "가장 가까운 지하철역이 어디예요?", target: "Where is the nearest subway station?", kor: "웨어 이즈 더 니어리스트 서브웨이 스테이션", nuance: "도보 이동 중" }
+      ],
       ja: [
         { scene: "식당", ko: "이거 하나 주세요", target: "これ一つお願いします", kor: "코레 히토츠 오네가이시마스", nuance: "가게에서 손가락으로 가리키며 가장 흔히 씀" },
         { scene: "식당", ko: "계산해 주세요", target: "お会計お願いします", kor: "오카이케이 오네가이시마스", nuance: "자리에서 일어나거나 카운터에서 사용" },
@@ -395,13 +405,6 @@
         { scene: "교통", ko: "미터기 켜 주세요", target: "Kot mi-toe duai na khrap", kor: "꽛 미터 두아이 나 크랍", nuance: "택시 탑승 직후" },
         { scene: "식당", ko: "계산할게요", target: "Chek bin duai kha", kor: "첵 빈 두아이 카", nuance: "식사 후 계산 요청" },
         { scene: "소통", ko: "이해 못 했어요", target: "Mai khao chai kha", kor: "마이 카오 짜이 카", nuance: "다시 설명해 달라는 뜻" }
-      ],
-      en: [
-        { scene: "식당", ko: "물 좀 주실 수 있나요?", target: "Could we get some tap water, please?", kor: "쿠드 위 겟 썸 탭 워터 플리즈", nuance: "식당에서 가장 흔한 요청" },
-        { scene: "식당", ko: "따로 계산할 수 있나요?", target: "Can we split the bill?", kor: "캔 위 스플릿 더 빌", nuance: "일행과 더치페이할 때" },
-        { scene: "숙소", ko: "얼리 체크인 되나요?", target: "Is early check-in available?", kor: "이즈 얼리 체크인 어베일러블", nuance: "도착이 일찍 됐을 때" },
-        { scene: "쇼핑", ko: "다른 사이즈 있나요?", target: "Do you have this in another size?", kor: "두 유 해브 디스 인 어나더 사이즈", nuance: "매장 직원에게 문의" },
-        { scene: "교통", ko: "이 버스 공항 가나요?", target: "Does this bus go to the airport?", kor: "더즈 디스 버스 고 투 디 에어포트", nuance: "정류장 확인" }
       ],
       "zh-TW": [
         { scene: "식당", ko: "이거 주세요", target: "我要這個", kor: "워 야오 저 거", nuance: "야시장·식당 주문" },
@@ -448,67 +451,285 @@
       ]
     };
 
-    // 2. 인기 30개 도시 (오사카·호치민 우선)
+    // 2. 인기 30개 도시 (맨 위: 뉴욕, 문장마다 바뀔 수 있도록 tips 배열 지원)
     const BASE_CITIES = [
-      { name: "오사카", lang: "ja", tip: "도톤보리·난바는 현금과 카드가 섞이고, 역 출구 번호를 외우면 이동이 빠릅니다." },
-      { name: "호치민", lang: "vi", tip: "그랩(Grab) 앱 활용이 편하며, 오토바이 도로 건널 때는 일정한 속도로 걷는 게 안전합니다." },
-      { name: "도쿄", lang: "ja", tip: "IC카드(스이카/파스모) 충전이 필수이고, 에스컬레이터는 지역별 서는 쪽을 확인하세요." },
-      { name: "후쿠오카", lang: "ja", tip: "공항에서 시내 접근성이 뛰어나고, 포장마차(야타이)는 좌석 회전이 빠릅니다." },
-      { name: "삿포로", lang: "ja", tip: "겨울엔 미끄럼 방지 신발이 중요하며, 지하상가 연결 통로를 적극 활용하세요." },
-      { name: "교토", lang: "ja", tip: "버스 혼잡도가 높으니 전철·도보 조합을 추천하고, 사찰 내 정숙 에티켓을 지키세요." },
-      { name: "오키나와", lang: "ja", tip: "렌터카 이동 비중이 크고, 주차장 전화번호 검색이 필요할 때가 많습니다." },
-      { name: "다낭", lang: "vi", tip: "해변·시내 이동은 차량 호출 앱이 편리하고, 해산물 식당은 가격 확인 후 주문하세요." },
-      { name: "하노이", lang: "vi", tip: "구시가지는 보도가 좁아 차도 가장자리를 조심해야 하며, 에그커피가 유명합니다." },
-      { name: "방콕", lang: "th", tip: "BTS·MRT와 수상버스를 섞어 쓰면 정체를 피할 수 있고, 왕궁 복장 규정을 확인하세요." },
-      { name: "치앙마이", lang: "th", tip: "올드시티 카페·공방 투어가 좋고, 썽태우 탑승 전 목적지 합의가 중요합니다." },
-      { name: "싱가포르", lang: "en", tip: "대중교통은 컨택리스 카드·이지링크가 편하고, 대중교통 내 음식물 섭취가 금지됩니다." },
-      { name: "세부", lang: "en", tip: "리조트·호핑투어 위주라면 현금 소액권과 방수팩을 미리 준비하세요." },
-      { name: "발리", lang: "id", tip: "사원 방문 시 사롱 착용이 필요하며, 이동 시간이 길어 여유롭게 잡아야 합니다." },
-      { name: "타이베이", lang: "zh-TW", tip: "이지카드 하나로 MRT·버스·편의점이 해결되고, 야시장은 현금이 유리합니다." },
-      { name: "홍콩", lang: "yue", tip: "옥토퍼스 카드 활용도가 높고, 에어컨이 강해 얇은 겉옷을 챙기세요." },
-      { name: "마카오", lang: "pt", tip: "세나도 광장 일대 도보 이동이 많고, 카지노 셔틀버스 노선을 확인하세요." },
-      { name: "상하이", lang: "zh-CN", tip: "모바일 결제 비중이 매우 높아 사전에 결제 수단을 세팅하는 게 좋습니다." },
-      { name: "파리", lang: "fr", tip: "소매치기 예방을 위해 가방을 앞에 메고, 가게 입장 시 '봉주르' 인사가 중요합니다." },
-      { name: "런던", lang: "en", tip: "컨택리스 결제 캡(상한)이 적용되며, 뮤지컬·박물관 사전 예약이 유리합니다." },
-      { name: "로마", lang: "it", tip: "유적지 입장권은 공식 채널 사전 예매가 좋고, 식당의 코페르토(자릿세)를 확인하세요." },
-      { name: "바르셀로나", lang: "es", tip: "식사 시간이 늦은 편이고, 관광지 주변에선 휴대폰을 테이블 위에 두지 마세요." },
-      { name: "프라하", lang: "cs", tip: "환전소는 수수료 0% 표기를 확인하고, 구시가지 도보 동선이 좋습니다." },
-      { name: "인터라켄(스위스)", lang: "de", tip: "산악열차 시간표가 정확하니 앱으로 기상·운행 정보를 수시로 확인하세요." },
-      { name: "리스본", lang: "pt", tip: "언덕과 석회암 바닥이 미끄러워 쿠션감 있는 운동화를 추천합니다." },
-      { name: "뉴욕", lang: "en", tip: "팁 문화가 일반적이고, 지하철 로컬·익스프레스 노선 구분을 꼭 보세요." },
-      { name: "LA", lang: "en", tip: "동선이 넓어 렌터카나 차량 호출 의존도가 높고, 치안 구역을 미리 확인하세요." },
-      { name: "호놀룰루", lang: "en", tip: "자외선이 강해 리프 세이프 선크림을 쓰고, 해변 안전 깃발을 확인하세요." },
-      { name: "괌", lang: "en", tip: "쇼핑몰·호텔 셔틀 동선이 단순하며, 렌터카 주차 규칙을 지키세요." },
-      { name: "시드니", lang: "en", tip: "페리 이동 자체가 관광 코스이고, 자외선 지수가 높습니다." }
+      {
+        name: "뉴욕",
+        lang: "en",
+        tips: [
+          "식당에서는 세금 별도이며 팁은 보통 18~22% 수준으로 영수증에 직접 적습니다.",
+          "지하철은 로컬(Local)과 익스프레스(Express) 노선이 다르니 정차역을 꼭 확인하세요.",
+          "타임스퀘어 주변에선 사진 촬영을 권유하며 팁을 요구하는 코스튬 인형을 주의하세요.",
+          "미술관(MoMA 등)은 요일별 무료/할인 입장 시간이 있는지 미리 확인하면 좋습니다.",
+          "컨택리스 카드나 애플페이로 지하철 개찰구를 바로 통과할 수 있습니다."
+        ]
+      },
+      {
+        name: "오사카",
+        lang: "ja",
+        tips: [
+          "도톤보리·난바는 현금과 카드가 섞여 있으니 소액 현금을 조금 챙기면 편합니다.",
+          "우메다·난바역은 출구가 많아 가려는 곳의 출구 번호를 미리 외우면 빠릅니다.",
+          "오사카 사람들은 친근하게 말을 거는 편이라 '아리가토'만 해도 반응이 좋습니다.",
+          "에스컬레이터는 오사카에선 보통 오른쪽에 서서 기다립니다."
+        ]
+      },
+      {
+        name: "호치민",
+        lang: "vi",
+        tips: [
+          "그랩(Grab) 앱을 쓰면 바가지 걱정 없이 이동하고, 목적지 입력도 간편합니다.",
+          "오토바이가 많은 횡단보도는 뛰지 말고 일정한 속도로 천천히 걷는 게 안전합니다.",
+          "카페나 식당에서 얼음은 기본으로 많이 나오니 원치 않으면 '콤 다'라고 말하세요.",
+          "소액권 지폐가 많이 쓰이므로 큰 지폐는 편의점이나 마트에서 미리 바꿔두세요."
+        ]
+      },
+      {
+        name: "도쿄",
+        lang: "ja",
+        tips: [
+          "스이카·파스모 같은 IC카드를 충전해두면 전철·버스·편의점이 한 번에 해결됩니다.",
+          "에스컬레이터는 도쿄에선 왼쪽에 서고 오른쪽을 비워두는 편입니다.",
+          "유명 식당은 점심·저녁 피크 타임 대기가 길어 오픈 직후가 유리합니다."
+        ]
+      },
+      {
+        name: "후쿠오카",
+        lang: "ja",
+        tips: [
+          "공항에서 시내(하카타·텐진)까지 지하철로 금방 닿아 동선이 아주 짧습니다.",
+          "포장마차(야타이)는 자리가 좁으니 짐을 줄여 가고 메뉴 가격을 먼저 확인하세요."
+        ]
+      },
+      {
+        name: "삿포로",
+        lang: "ja",
+        tips: [
+          "겨울엔 눈길 미끄럼 방지 신발이나 아이젠을 챙기면 훨씬 안전합니다.",
+          "시내 중심부는 지하상가 통로로 연결돼 있어 추울 때 이동하기 좋습니다."
+        ]
+      },
+      {
+        name: "교토",
+        lang: "ja",
+        tips: [
+          "버스는 혼잡도가 높으니 가능하면 전철과 도보를 섞어 동선을 짜세요.",
+          "사찰과 전통 거리에서는 정숙과 촬영 금지 표시를 꼭 지켜주세요."
+        ]
+      },
+      {
+        name: "오키나와",
+        lang: "ja",
+        tips: [
+          "대중교통이 제한적이라 렌터카 이동 비중이 크고, 주차 규칙 확인이 중요합니다.",
+          "맵코드나 전화번호로 내비게이션을 검색하면 정확도가 높습니다."
+        ]
+      },
+      {
+        name: "다낭",
+        lang: "vi",
+        tips: [
+          "해변·시내 이동은 차량 호출 앱이 편리하고, 택시는 공식 브랜드를 이용하세요.",
+          "해산물 식당은 시가(kg당 가격)인 경우가 많아 주문 전 무게·가격을 확인하세요."
+        ]
+      },
+      {
+        name: "하노이",
+        lang: "vi",
+        tips: [
+          "구시가지는 보도가 좁아 오토바이·차도 가장자리를 항상 조심하세요.",
+          "호안끼엠 호수 주변은 주말에 차 없는 거리로 운영되기도 합니다."
+        ]
+      },
+      {
+        name: "방콕",
+        lang: "th",
+        tips: [
+          "BTS·MRT와 수상버스를 섞어 쓰면 심한 도로 정체를 피할 수 있습니다.",
+          "왕궁·사원 방문 시 민소매·짧은 바지는 입장이 제한되니 복장을 챙기세요."
+        ]
+      },
+      {
+        name: "치앙마이",
+        lang: "th",
+        tips: [
+          "올드시티와 님만해민은 카페·공방이 많아 도보와 앱 호출 조합이 편합니다.",
+          "썽태우 탑승 전 목적지와 요금을 기사님과 먼저 합의하세요."
+        ]
+      },
+      {
+        name: "싱가포르",
+        lang: "en",
+        tips: [
+          "대중교통은 컨택리스 신용카드·이지링크로 간편하게 탈 수 있습니다.",
+          "지하철과 버스 내부에서는 음식물·음료 섭취가 엄격히 금지됩니다."
+        ]
+      },
+      {
+        name: "세부",
+        lang: "en",
+        tips: [
+          "호핑투어·리조트 위주라면 소액 현금과 휴대폰 방수팩을 미리 준비하세요.",
+          "시내 이동 시 그랩 앱을 쓰면 흥정 스트레스를 줄일 수 있습니다."
+        ]
+      },
+      {
+        name: "발리",
+        lang: "id",
+        tips: [
+          "사원 방문 시 허리에 두르는 사롱(천) 착용이 필요한 곳이 많습니다.",
+          "도로가 좁고 정체가 잦아 지역 간 이동 시간은 넉넉히 잡으세요."
+        ]
+      },
+      {
+        name: "타이베이",
+        lang: "zh-TW",
+        tips: [
+          "이지카드 하나로 MRT·버스·편의점·유바이크까지 편하게 결제됩니다.",
+          "야시장은 현금 위주이니 소액권과 동전을 조금 준비하세요."
+        ]
+      },
+      {
+        name: "홍콩",
+        lang: "yue",
+        tips: [
+          "옥토퍼스 카드 활용도가 높고, 실내 에어컨이 강해 얇은 겉옷이 유용합니다.",
+          "식당에서는 합석이 자연스러운 문화인 곳이 많습니다."
+        ]
+      },
+      {
+        name: "마카오",
+        lang: "pt",
+        tips: [
+          "세나도 광장 일대는 도보 이동이 많으니 편한 운동화를 추천합니다.",
+          "카지노 무료 셔틀버스 노선을 잘 활용하면 교통비를 아낄 수 있습니다."
+        ]
+      },
+      {
+        name: "상하이",
+        lang: "zh-CN",
+        tips: [
+          "현금보다 모바일 결제 비중이 매우 높아 출발 전 결제 앱을 세팅하세요.",
+          "지하철 보안 검색이 있어 큰 가방은 여유 있게 이동하는 게 좋습니다."
+        ]
+      },
+      {
+        name: "파리",
+        lang: "fr",
+        tips: [
+          "가게에 들어가자마자 '봉주르(Bonjour)' 인사를 건네면 응대가 훨씬 친절해집니다.",
+          "관광지와 지하철에서는 소매치기 예방을 위해 가방을 앞으로 메세요."
+        ]
+      },
+      {
+        name: "런던",
+        lang: "en",
+        tips: [
+          "컨택리스 카드로 지하철·버스를 타면 하루 요금 상한(캡)이 자동 적용됩니다.",
+          "인기 박물관·뮤지컬은 사전 예약을 해두면 줄을 크게 줄일 수 있습니다."
+        ]
+      },
+      {
+        name: "로마",
+        lang: "it",
+        tips: [
+          "유적지 입장권은 공식 사이트 사전 예매가 안전하고 대기 시간이 짧습니다.",
+          "식당 영수증의 코페르토(Coperto, 자릿세) 여부를 미리 확인하세요."
+        ]
+      },
+      {
+        name: "바르셀로나",
+        lang: "es",
+        tips: [
+          "현지 식사 시간이 늦은 편이라 저녁 8시 이후에 붐비는 식당이 많습니다.",
+          "관광지 카페 테라스에선 휴대폰을 테이블 위에 두지 마세요."
+        ]
+      },
+      {
+        name: "프라하",
+        lang: "cs",
+        tips: [
+          "환전소는 수수료 0% 표기 여부와 실제 수령 금액을 꼭 비교하세요.",
+          "구시가지 돌바닥이 많으므로 쿠션감 있는 신발이 편합니다."
+        ]
+      },
+      {
+        name: "인터라켄(스위스)",
+        lang: "de",
+        tips: [
+          "산악열차와 유람선 시간표가 정확하니 공식 앱으로 운행 정보를 확인하세요.",
+          "산 위는 여름에도 기온이 낮아 얇은 바람막이를 챙기는 게 좋습니다."
+        ]
+      },
+      {
+        name: "리스본",
+        lang: "pt",
+        tips: [
+          "언덕과 석회암 타일 바닥이 미끄러우니 접지력이 좋은 운동화를 신으세요.",
+          "트램 28번은 혼잡하니 이른 아침 탑승을 추천합니다."
+        ]
+      },
+      {
+        name: "LA",
+        lang: "en",
+        tips: [
+          "도시가 넓어 렌터카나 차량 호출 의존도가 높으니 이동 시간을 여유 있게 잡으세요.",
+          "밤에는 인적이 드문 구역을 피하고 숙소 주변 치안을 미리 확인하세요."
+        ]
+      },
+      {
+        name: "호놀룰루",
+        lang: "en",
+        tips: [
+          "자외선이 강해 선글라스와 산호 보호용(리프 세이프) 선크림을 챙기세요.",
+          "해변 안전 깃발 색깔을 확인하고 파도가 높은 날엔 무리하지 마세요."
+        ]
+      },
+      {
+        name: "괌",
+        lang: "en",
+        tips: [
+          "쇼핑몰·호텔 셔틀 동선이 단순하고, 렌터카는 주차 금지 구역을 주의하세요.",
+          "갑작스러운 스콜에 대비해 작은 우산을 챙기면 편합니다."
+        ]
+      },
+      {
+        name: "시드니",
+        lang: "en",
+        tips: [
+          "서큘러키 페리 이동 자체가 훌륭한 관광 코스가 됩니다.",
+          "낮과 밤의 일교차와 강한 자외선에 대비해 겉옷·선크림을 챙기세요."
+        ]
+      }
     ];
 
     const LANG_LABELS = {
-      ja: "일본어", vi: "베트남어", th: "태국어", en: "영어",
+      en: "영어", ja: "일본어", vi: "베트남어", th: "태국어",
       "zh-TW": "중국어(번체)", "zh-CN": "중국어(간체)", yue: "광둥어",
       id: "인도네시아어", fr: "프랑스어", it: "이탈리아어", es: "스페인어",
       cs: "체코어", de: "독일어", pt: "포르투갈어"
     };
 
     const TTS_MAP = {
-      ja: "ja-JP", vi: "vi-VN", th: "th-TH", en: "en-US",
+      en: "en-US", ja: "ja-JP", vi: "vi-VN", th: "th-TH",
       "zh-TW": "zh-TW", "zh-CN": "zh-CN", yue: "zh-HK",
       id: "id-ID", fr: "fr-FR", it: "it-IT", es: "es-ES",
       cs: "cs-CZ", de: "de-DE", pt: "pt-PT"
     };
 
-    const STORAGE_KEY = "travel_speaking_app_v1";
+    const STORAGE_KEY = "travel_speaking_app_v2";
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
     function loadState() {
       const defaults = {
-        city: "오사카",
+        city: "뉴욕",
         dailyCount: 5,
         muted: false,
         streak: 0,
         lastStudyDate: null,
         customCities: [],
         customPhrases: {},
-        progress: {}, // key: `${lang}|${target}` -> { status: 'ok'|'hard', seenAt }
+        progress: {},
         history: []
       };
       try {
@@ -528,6 +749,7 @@
     let state = loadState();
     let currentCards = [];
     let cardIdx = 0;
+    let tipIdx = 0;
     let revealed = false;
     let autoTimer = null;
     let quizItems = [];
@@ -552,6 +774,12 @@
       return allCities().find(c => c.name === state.city) || allCities()[0];
     }
 
+    function tipsForCity(city) {
+      if (Array.isArray(city.tips) && city.tips.length) return city.tips;
+      if (city.tip) return [city.tip];
+      return ["현지 교통·문화 팁을 추가해 보세요."];
+    }
+
     function touchStreak() {
       const t = todayStr();
       if (state.lastStudyDate === t) return;
@@ -573,7 +801,6 @@
     function buildDailyDeck() {
       const city = currentCityObj();
       const pool = phrasesForLang(city.lang);
-      // 헷갈린 문장 우선, 그 다음 미학습/순환
       const scored = pool.map((p, i) => {
         const key = `${city.lang}|${p.target}`;
         const rec = state.progress[key];
@@ -583,6 +810,7 @@
 
       currentCards = scored.slice(0, Math.min(state.dailyCount, scored.length)).map(x => x.p);
       cardIdx = 0;
+      tipIdx = 0;
       revealed = false;
       renderHeader();
       renderCard();
@@ -631,14 +859,26 @@
 
     function renderCityTip() {
       const city = currentCityObj();
-      document.getElementById("cityBadge").textContent = LANG_LABELS[city.lang] || city.lang;
-      document.getElementById("cityTip").textContent = city.tip;
+      const tips = tipsForCity(city);
+      const currentTip = tips[tipIdx % tips.length];
+      document.getElementById("cityBadge").textContent = `${LANG_LABELS[city.lang] || city.lang} · 팁 ${(tipIdx % tips.length) + 1}/${tips.length}`;
+      document.getElementById("cityTip").textContent = currentTip;
       const qBlog = encodeURIComponent(`${city.name} 여행 팁 블로그`);
       const qYt = encodeURIComponent(`${city.name} 여행 브이로그`);
       document.getElementById("cityLinks").innerHTML = `
         <a target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=${qBlog}">블로그 팁 검색</a>
         <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qYt}">유튜브 영상 검색</a>
       `;
+    }
+
+    function stepCard(delta) {
+      if (!currentCards.length) return;
+      cardIdx = (cardIdx + delta + currentCards.length) % currentCards.length;
+      const tips = tipsForCity(currentCityObj());
+      tipIdx = (tipIdx + delta + tips.length) % tips.length;
+      revealed = false;
+      renderCard();
+      renderCityTip();
     }
 
     function recordProgress(status) {
@@ -651,9 +891,7 @@
       state.history.unshift({ date: todayStr(), city: city.name, ko: c.ko, target: c.target, kor: c.kor, status });
       state.history = state.history.slice(0, 120);
       saveState();
-      cardIdx = (cardIdx + 1) % currentCards.length;
-      revealed = false;
-      renderCard();
+      stepCard(1);
       renderHistory();
     }
 
@@ -786,23 +1024,15 @@
       };
       runOnce();
       autoTimer = setInterval(() => {
-        cardIdx = (cardIdx + 1) % currentCards.length;
+        stepCard(1);
         revealed = true;
         renderCard();
         runOnce();
       }, 4500);
     });
 
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      cardIdx = (cardIdx - 1 + currentCards.length) % currentCards.length;
-      revealed = false;
-      renderCard();
-    });
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      cardIdx = (cardIdx + 1) % currentCards.length;
-      revealed = false;
-      renderCard();
-    });
+    document.getElementById("prevBtn").addEventListener("click", () => stepCard(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => stepCard(1));
     document.getElementById("markHard").addEventListener("click", () => recordProgress("hard"));
     document.getElementById("markOk").addEventListener("click", () => recordProgress("ok"));
 
@@ -821,9 +1051,13 @@
     document.getElementById("addCityBtn").addEventListener("click", () => {
       const name = document.getElementById("newCityName").value.trim();
       const lang = document.getElementById("newCityLang").value;
-      const tip = document.getElementById("newCityTip").value.trim() || "현지 교통·문화 팁을 추가해 보세요.";
+      const rawTips = document.getElementById("newCityTip").value
+        .split(/\n|,/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const tips = rawTips.length ? rawTips : ["현지 교통·문화 팁을 추가해 보세요."];
       if (!name) return alert("도시 이름을 입력해 주세요.");
-      state.customCities.push({ name, lang, tip });
+      state.customCities.push({ name, lang, tips });
       state.city = name;
       saveState();
       document.getElementById("newCityName").value = "";
