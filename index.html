@@ -91,6 +91,29 @@
       width: 0%;
       transition: width 0.25s ease;
     }
+    .day-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #f5f7fc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 8px;
+    }
+    .day-nav button {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .day-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+    }
     section { display: none; margin-top: 14px; }
     section.active { display: block; }
     .card {
@@ -140,29 +163,45 @@
       gap: 8px;
       margin-top: 12px;
     }
-    .controls.three { grid-template-columns: repeat(3, 1fr); }
+    .controls.three {
+      grid-template-columns: 0.85fr 1.3fr 0.85fr;
+    }
     button {
-      padding: 11px 12px;
+      padding: 11px 10px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+    button.nowrap {
+      white-space: nowrap;
+      font-size: 13px;
+      padding: 11px 6px;
     }
     button:active { transform: scale(0.98); }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.ok { background: #e8f7f0; color: var(--ok); border-color: #b7ebd3; }
     button.warn { background: #fff6e8; color: var(--warn); border-color: #f6d59f; }
     button.ghost { background: #f5f7fc; }
+    button.loop-active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
     .sound-banner {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
       background: #f3f5fa;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       font-size: 12px;
       margin-top: 10px;
-      flex-wrap: wrap;
+    }
+    .sound-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .sound-actions button {
+      padding: 7px 4px;
+      font-size: 12px;
+      white-space: nowrap;
     }
     .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .links a {
@@ -233,6 +272,12 @@
     <!-- 1. 오늘 학습 -->
     <section id="tab-today" class="active">
       <div class="card">
+        <div class="day-nav">
+          <button id="prevDayBtn" class="ghost">◀ 이전 날</button>
+          <span class="day-label" id="dayLabel">Day 1 (오늘)</span>
+          <button id="nextDayBtn" class="ghost">다음 날 ▶</button>
+        </div>
+
         <div class="meta">
           <span class="tag" id="sceneTag">상황</span>
           <span id="cardCounter">0 / 0</span>
@@ -247,17 +292,18 @@
 
         <div class="sound-banner">
           <span id="speechStatus">조용한 곳에선 음소거 + 한글 발음으로 학습하세요.</span>
-          <div style="display:flex; gap:6px;">
-            <button id="playNormal" class="ghost" style="padding:6px 10px;">▶ 듣기</button>
-            <button id="playSlow" class="ghost" style="padding:6px 10px;">🐢 0.7x</button>
-            <button id="autoLoopBtn" class="ghost" style="padding:6px 10px;">🔁 자동재생</button>
+          <div class="sound-actions">
+            <button id="playNormal" class="ghost">▶ 듣기</button>
+            <button id="playSlow" class="ghost">🐢 0.7x</button>
+            <button id="repeatOneBtn" class="ghost">🔂 한개 반복</button>
+            <button id="autoLoopBtn" class="ghost">🔁 자동재생</button>
           </div>
         </div>
 
         <div class="controls three">
-          <button id="prevBtn" class="ghost">← 이전</button>
-          <button id="flipBtn" class="primary">정답/발음 보기</button>
-          <button id="nextBtn" class="ghost">다음 →</button>
+          <button id="prevBtn" class="ghost nowrap">← 이전</button>
+          <button id="flipBtn" class="primary nowrap">정답/발음 보기</button>
+          <button id="nextBtn" class="ghost nowrap">다음 →</button>
         </div>
         <div class="controls">
           <button id="markHard" class="warn">😅 헷갈려요 (복습)</button>
@@ -717,7 +763,7 @@
       cs: "cs-CZ", de: "de-DE", pt: "pt-PT"
     };
 
-    const STORAGE_KEY = "travel_speaking_app_v2";
+    const STORAGE_KEY = "travel_speaking_app_v3";
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
     function loadState() {
@@ -750,8 +796,10 @@
     let currentCards = [];
     let cardIdx = 0;
     let tipIdx = 0;
+    let dayOffset = 0; // 0 = 오늘, -1 = 이전 날, +1 = 다음 날
     let revealed = false;
     let autoTimer = null;
+    let repeatOneTimer = null;
     let quizItems = [];
     let quizIdx = 0;
     let quizScore = 0;
@@ -780,6 +828,21 @@
       return ["현지 교통·문화 팁을 추가해 보세요."];
     }
 
+    function stopAllLoops() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        document.getElementById("autoLoopBtn").textContent = "🔁 자동재생";
+        document.getElementById("autoLoopBtn").classList.remove("loop-active");
+      }
+      if (repeatOneTimer) {
+        clearInterval(repeatOneTimer);
+        repeatOneTimer = null;
+        document.getElementById("repeatOneBtn").textContent = "🔂 한개 반복";
+        document.getElementById("repeatOneBtn").classList.remove("loop-active");
+      }
+    }
+
     function touchStreak() {
       const t = todayStr();
       if (state.lastStudyDate === t) return;
@@ -798,19 +861,30 @@
       window.speechSynthesis.speak(utter);
     }
 
+    function formatDayLabel() {
+      const d = new Date(Date.now() + dayOffset * 86400000);
+      const md = `${d.getMonth() + 1}/${d.getDate()}`;
+      if (dayOffset === 0) return `오늘 (${md})`;
+      if (dayOffset > 0) return `+${dayOffset}일 (${md})`;
+      return `${dayOffset}일 (${md})`;
+    }
+
     function buildDailyDeck() {
       const city = currentCityObj();
       const pool = phrasesForLang(city.lang);
-      const scored = pool.map((p, i) => {
-        const key = `${city.lang}|${p.target}`;
-        const rec = state.progress[key];
-        const weight = rec?.status === "hard" ? 0 : (!rec ? 1 : 2);
-        return { p, i, weight };
-      }).sort((a, b) => a.weight - b.weight || a.i - b.i);
+      const total = pool.length;
+      const count = Math.min(state.dailyCount, total);
 
-      currentCards = scored.slice(0, Math.min(state.dailyCount, scored.length)).map(x => x.p);
+      // dayOffset에 따라 시작 위치를 순환하여 이전 날 / 다음 날 문장 묶음을 제공
+      const start = ((dayOffset * count) % total + total) % total;
+      currentCards = [];
+      for (let i = 0; i < count; i++) {
+        currentCards.push(pool[(start + i) % total]);
+      }
+
       cardIdx = 0;
-      tipIdx = 0;
+      const tips = tipsForCity(city);
+      tipIdx = ((dayOffset) % tips.length + tips.length) % tips.length;
       revealed = false;
       renderHeader();
       renderCard();
@@ -826,6 +900,7 @@
       document.getElementById("langInfo").textContent = `언어: ${LANG_LABELS[city.lang] || city.lang} (공통 팩)`;
       document.getElementById("streakPill").textContent = `연속 ${state.streak}일`;
       document.getElementById("muteBtn").textContent = state.muted ? "🔇 무음 모드" : "🔊 소리 ON";
+      document.getElementById("dayLabel").textContent = formatDayLabel();
       document.getElementById("speechStatus").textContent = state.muted
         ? "무음 모드: 현지어·한글 발음 텍스트로 학습 중"
         : "소리 ON: 원어민 음성 재생 가능";
@@ -976,14 +1051,29 @@
 
     // 이벤트 연결
     document.getElementById("citySelect").addEventListener("change", e => {
+      stopAllLoops();
       state.city = e.target.value;
+      dayOffset = 0;
       saveState();
       buildDailyDeck();
       buildQuiz(false);
     });
 
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      stopAllLoops();
+      dayOffset -= 1;
+      buildDailyDeck();
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      stopAllLoops();
+      dayOffset += 1;
+      buildDailyDeck();
+    });
+
     document.querySelectorAll(".count-btns button").forEach(b => {
       b.addEventListener("click", () => {
+        stopAllLoops();
         state.dailyCount = Number(b.dataset.cnt);
         saveState();
         buildDailyDeck();
@@ -992,7 +1082,10 @@
 
     document.getElementById("muteBtn").addEventListener("click", () => {
       state.muted = !state.muted;
-      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (state.muted) {
+        stopAllLoops();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      }
       saveState();
       renderCard();
     });
@@ -1010,18 +1103,36 @@
       if (c) speak(c.target, 0.7, currentCityObj().lang);
     });
 
+    document.getElementById("repeatOneBtn").addEventListener("click", () => {
+      const wasRunning = Boolean(repeatOneTimer);
+      stopAllLoops();
+      if (wasRunning) return;
+      const btn = document.getElementById("repeatOneBtn");
+      btn.textContent = "⏹ 반복 정지";
+      btn.classList.add("loop-active");
+      const playCurrent = () => {
+        const c = currentCards[cardIdx];
+        if (c) speak(c.target, 0.9, currentCityObj().lang);
+      };
+      revealed = true;
+      renderCard();
+      playCurrent();
+      repeatOneTimer = setInterval(playCurrent, 3500);
+    });
+
     document.getElementById("autoLoopBtn").addEventListener("click", () => {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-        document.getElementById("autoLoopBtn").textContent = "🔁 자동재생";
-        return;
-      }
-      document.getElementById("autoLoopBtn").textContent = "⏹ 정지";
+      const wasRunning = Boolean(autoTimer);
+      stopAllLoops();
+      if (wasRunning) return;
+      const btn = document.getElementById("autoLoopBtn");
+      btn.textContent = "⏹ 정지";
+      btn.classList.add("loop-active");
       const runOnce = () => {
         const c = currentCards[cardIdx];
         if (c) speak(c.target, 0.9, currentCityObj().lang);
       };
+      revealed = true;
+      renderCard();
       runOnce();
       autoTimer = setInterval(() => {
         stepCard(1);
@@ -1041,6 +1152,7 @@
 
     document.querySelectorAll("nav.bottom button").forEach(btn => {
       btn.addEventListener("click", () => {
+        stopAllLoops();
         document.querySelectorAll("nav.bottom button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
@@ -1059,6 +1171,7 @@
       if (!name) return alert("도시 이름을 입력해 주세요.");
       state.customCities.push({ name, lang, tips });
       state.city = name;
+      dayOffset = 0;
       saveState();
       document.getElementById("newCityName").value = "";
       document.getElementById("newCityTip").value = "";
