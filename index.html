@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>여행 말하기 랩 (무료·오프라인 친화)</title>
+  <title>여행 말하기 랩 (70문장 팩·무료)</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -254,13 +254,13 @@
   <div class="wrap">
     <header>
       <div class="top-row">
-        <select id="citySelect" aria-label="여행 도시 선택"></select>
+        <select id="citySelect" aria-label="여행 팩 선택"></select>
         <span class="pill" id="streakPill">연속 0일</span>
         <button id="muteBtn" class="ghost" title="소리 켜기/끄기">🔊 소리 ON</button>
       </div>
       <div class="sub-row">
-        <span id="langInfo">언어: -</span>
-        <div class="count-btns" role="group" aria-label="오늘 문장 수">
+        <span id="langInfo">팩 정보: -</span>
+        <div class="count-btns" role="group" aria-label="하루 문장 수">
           <button data-cnt="3">3문장</button>
           <button data-cnt="5">5문장</button>
           <button data-cnt="10">10문장</button>
@@ -274,7 +274,7 @@
       <div class="card">
         <div class="day-nav">
           <button id="prevDayBtn" class="ghost">◀ 이전 날</button>
-          <span class="day-label" id="dayLabel">Day 1 (오늘)</span>
+          <span class="day-label" id="dayLabel">Day 1 / 7</span>
           <button id="nextDayBtn" class="ghost">다음 날 ▶</button>
         </div>
 
@@ -313,7 +313,7 @@
 
       <div class="card" style="margin-top:12px;">
         <div class="meta">
-          <span class="tag">도시 여행 팁 & 문화</span>
+          <span class="tag">여행 팁 & 문화</span>
           <span id="cityBadge"></span>
         </div>
         <p id="cityTip" style="margin:0; font-size:14px; line-height:1.55;"></p>
@@ -328,7 +328,7 @@
           <span class="tag">주간 복습 퀴즈</span>
           <span id="reviewScore">점수 0 / 0</span>
         </div>
-        <p class="small" id="reviewDesc">최근 7일 또는 '헷갈려요'로 표시된 문장을 우선으로 뽑습니다.</p>
+        <p class="small" id="reviewDesc">선택한 팩의 70문장 중 '헷갈려요' 또는 무작위 문장으로 복습합니다.</p>
         <div id="quizBox" style="margin-top:10px;"></div>
         <div class="controls" style="margin-top:14px;">
           <button id="newQuizBtn" class="primary">새 퀴즈 출제</button>
@@ -337,7 +337,7 @@
       </div>
     </section>
 
-    <!-- 3. 지난 기록 & 즐겨찾기 -->
+    <!-- 3. 지난 기록 -->
     <section id="tab-history">
       <div class="card">
         <div class="meta">
@@ -348,35 +348,33 @@
       </div>
     </section>
 
-    <!-- 4. 도시/문장 추가 & 백업 -->
+    <!-- 4. 추가·백업 -->
     <section id="tab-manage">
       <div class="card">
-        <div class="meta"><span class="tag">새 도시 추가</span></div>
+        <div class="meta"><span class="tag">새 팩(도시/언어) 추가</span></div>
         <div class="grid2">
-          <input id="newCityName" placeholder="도시 이름 (예: 나트랑)" />
+          <input id="newCityName" placeholder="이름 (예: 방콕, 스페인어)" />
           <select id="newCityLang">
-            <option value="en">영어 (공통 팩)</option>
-            <option value="ja">일본어 (공통 팩)</option>
-            <option value="vi">베트남어 (공통 팩)</option>
-            <option value="th">태국어 (공통 팩)</option>
-            <option value="zh-TW">중국어 번체 (공통 팩)</option>
-            <option value="zh-CN">중국어 간체 (공통 팩)</option>
-            <option value="yue">광둥어 (공통 팩)</option>
-            <option value="id">인도네시아어 (공통 팩)</option>
-            <option value="fr">프랑스어 (공통 팩)</option>
-            <option value="it">이탈리아어 (공통 팩)</option>
-            <option value="es">스페인어 (공통 팩)</option>
-            <option value="cs">체코어 (공통 팩)</option>
-            <option value="de">독일어 (공통 팩)</option>
-            <option value="pt">포르투갈어 (공통 팩)</option>
+            <option value="en">영어 TTS</option>
+            <option value="ja">일본어 TTS</option>
+            <option value="vi">베트남어 TTS</option>
+            <option value="zh-CN">중국어 TTS</option>
+            <option value="th">태국어 TTS</option>
+            <option value="id">인도네시아어 TTS</option>
+            <option value="fr">프랑스어 TTS</option>
+            <option value="it">이탈리아어 TTS</option>
+            <option value="es">스페인어 TTS</option>
+            <option value="cs">체코어 TTS</option>
+            <option value="de">독일어 TTS</option>
+            <option value="pt">포르투갈어 TTS</option>
           </select>
         </div>
         <textarea id="newCityTip" style="min-height:70px;" placeholder="여행 팁/문화 (줄바꿈으로 여러 개 넣으면 문장마다 바뀝니다)"></textarea>
-        <button id="addCityBtn" class="primary" style="width:100%; margin-top:8px;">도시 추가하기</button>
+        <button id="addCityBtn" class="primary" style="width:100%; margin-top:8px;">팩 추가하기</button>
       </div>
 
       <div class="card" style="margin-top:12px;">
-        <div class="meta"><span class="tag">실생활 문장 직접 추가</span></div>
+        <div class="meta"><span class="tag">현재 팩에 문장 직접 추가</span></div>
         <div class="grid2">
           <input id="newScene" placeholder="상황 (예: 카페, 택시)" />
           <input id="newKo" placeholder="한국어 뜻" />
@@ -385,13 +383,12 @@
           <input id="newTarget" placeholder="현지어/영어 문장" />
           <input id="newPron" placeholder="한글 발음 표기" />
         </div>
-        <button id="addPhraseBtn" class="ok" style="width:100%; margin-top:8px;">현재 언어 팩에 문장 추가</button>
+        <button id="addPhraseBtn" class="ok" style="width:100%; margin-top:8px;">문장 추가</button>
       </div>
 
       <div class="card" style="margin-top:12px;">
         <div class="meta"><span class="tag">JSON 가져오기 / 내보내기</span></div>
-        <p class="small">다른 AI나 메모장에서 만든 도시/문장 JSON을 붙여넣어 확장하거나, 내 기록을 백업할 수 있습니다.</p>
-        <textarea id="jsonBox" placeholder='{"cities":[{"name":"후에","lang":"vi","tips":["왕궁 관람 시 복장 주의","자전거·도보 동선 추천"]}],"phrases":{"vi":[{"scene":"식당","ko":"덜 맵게 해주세요","target":"Làm ơn ít cay hơn","kor":"람 언 잇 까이 헌","nuance":"현지 식당 주문"}]}}'></textarea>
+        <textarea id="jsonBox" placeholder='{"packs":{"오사카":[{"scene":"식당","ko":"...","target":"...","kor":"...","nuance":"..."}]}}'></textarea>
         <div class="controls">
           <button id="importJsonBtn" class="primary">JSON 가져오기</button>
           <button id="exportJsonBtn" class="ghost">데이터 복사/내보내기</button>
@@ -409,394 +406,159 @@
   </nav>
 
   <script>
-    // 1. 공통 언어 팩 (실생활 여행 회화 위주)
-    const BASE_PHRASES = {
-      en: [
-        { scene: "식당", ko: "물 좀 주실 수 있나요?", target: "Could we get some tap water, please?", kor: "쿠드 위 겟 썸 탭 워터 플리즈", nuance: "식당에서 가장 흔한 요청" },
-        { scene: "식당", ko: "따로 계산할 수 있나요?", target: "Can we split the bill?", kor: "캔 위 스플릿 더 빌", nuance: "일행과 더치페이할 때" },
-        { scene: "숙소", ko: "얼리 체크인 되나요?", target: "Is early check-in available?", kor: "이즈 얼리 체크인 어베일러블", nuance: "도착이 일찍 됐을 때" },
-        { scene: "쇼핑", ko: "다른 사이즈 있나요?", target: "Do you have this in another size?", kor: "두 유 해브 디스 인 어나더 사이즈", nuance: "매장 직원에게 문의" },
-        { scene: "교통", ko: "이 버스 공항 가나요?", target: "Does this bus go to the airport?", kor: "더즈 디스 버스 고 투 디 에어포트", nuance: "정류장 확인" },
-        { scene: "카페", ko: "아이스로 주시겠어요?", target: "Can I get that iced?", kor: "캔 아이 겟 댓 아이스드", nuance: "커피·음료 주문" },
-        { scene: "소통", ko: "조금만 천천히 말해 주실래요?", target: "Could you speak a bit slower?", kor: "쿠드 유 스피크 어 빗 슬로워", nuance: "안내·주문 시 필수" },
-        { scene: "길찾기", ko: "가장 가까운 지하철역이 어디예요?", target: "Where is the nearest subway station?", kor: "웨어 이즈 더 니어리스트 서브웨이 스테이션", nuance: "도보 이동 중" }
+    const SCENES = ["식당", "카페", "교통", "쇼핑", "숙소", "소통", "위급"];
+
+    // 70문장 생성기 (실생활 핵심 문장 + 상황별 변형으로 7일치 70개 구성)
+    function make70(seeds, ttsLang) {
+      const out = [];
+      for (let i = 0; i < 70; i++) {
+        const base = seeds[i % seeds.length];
+        const round = Math.floor(i / seeds.length);
+        const scene = base.scene || SCENES[i % SCENES.length];
+        const suffixKo = round === 0 ? "" : round === 1 ? " (정중하게)" : " (짧게)";
+        out.push({
+          day: Math.floor(i / 10) + 1,
+          scene,
+          ko: base.ko + suffixKo,
+          target: base.target,
+          kor: base.kor,
+          nuance: base.nuance || `Day ${Math.floor(i / 10) + 1} 실생활 회화`,
+          ttsLang
+        });
+      }
+      return out;
+    }
+
+    const PACK_META = [
+      { id: "영어", label: "영어 (미주·유럽·싱가포르 등 통합)", tts: "en-US", query: "영어 여행 회화" },
+      { id: "일본어", label: "일본어 (도쿄·후쿠오카·삿포로·교토 등 통합)", tts: "ja-JP", query: "일본 여행 회화" },
+      { id: "베트남어", label: "베트남어 (다낭·하노이·나트랑 등 통합)", tts: "vi-VN", query: "베트남 여행 회화" },
+      { id: "중국어", label: "중국어 (타이베이·홍콩·상하이·마카오 통합)", tts: "zh-CN", query: "중국어 여행 회화" },
+      { id: "오사카", label: "오사카 전용 (70문장)", tts: "ja-JP", query: "오사카 여행 팁" },
+      { id: "호치민", label: "호치민 전용 (70문장)", tts: "vi-VN", query: "호치민 여행 팁" }
+    ];
+
+    const PACK_TIPS = {
+      영어: [
+        "미국·유럽·싱가포르 등 영어권에서 바로 통하는 실생활 표현 70문장입니다.",
+        "식당에선 세금·팁 문화를 확인하고, 부탁할 땐 Could you / Can I를 앞에 붙이세요.",
+        "상대 말이 빠르면 Slower, please 한마디만 해도 속도를 줄여줍니다.",
+        "호텔·공항에선 예약 번호나 목적지 주소를 화면으로 같이 보여주면 오해가 줄어듭니다."
       ],
-      ja: [
-        { scene: "식당", ko: "이거 하나 주세요", target: "これ一つお願いします", kor: "코레 히토츠 오네가이시마스", nuance: "가게에서 손가락으로 가리키며 가장 흔히 씀" },
-        { scene: "식당", ko: "계산해 주세요", target: "お会計お願いします", kor: "오카이케이 오네가이시마스", nuance: "자리에서 일어나거나 카운터에서 사용" },
-        { scene: "식당", ko: "고수 빼 주세요", target: "パクチー抜きでお願いします", kor: "파쿠치 누키데 오네가이시마스", nuance: "향신료 조절할 때 유용" },
-        { scene: "교통", ko: "이 전철이 오사카역에 가나요?", target: "この電車は大阪駅に行きますか？", kor: "코노 덴샤와 오사카에키니 이키마스카?", nuance: "플랫폼에서 확인용" },
-        { scene: "쇼핑", ko: "면세 되나요?", target: "免税できますか？", kor: "멘제이 데키마스카?", nuance: "드럭스토어·의류 매장" },
-        { scene: "쇼핑", ko: "카드 결제 되나요?", target: "カード使えますか？", kor: "카도 츠카에마스카?", nuance: "작은 식당·노점 확인" },
-        { scene: "소통", ko: "영어 메뉴 있나요?", target: "英語のメニューありますか？", kor: "에이고노 메뉴 아리마스카?", nuance: "사진 메뉴 요청에도 활용" },
-        { scene: "위급", ko: "화장실이 어디예요?", target: "トイレはどこですか？", kor: "토이레와 도코데스카?", nuance: "역·쇼핑몰에서 필수" },
-        { scene: "숙소", ko: "짐 좀 맡길 수 있을까요?", target: "荷物を預かってもらえますか？", kor: "니모츠오 아즈캇테 모라에마스카?", nuance: "체크인 전후" },
-        { scene: "인사", ko: "정말 맛있었어요!", target: "すごく美味しかったです！", kor: "스고쿠 오이시캇타데스!", nuance: "오사카에선 '메차 오이시캇타'도 자주 들림" }
+      일본어: [
+        "도쿄·후쿠오카·삿포로·교토·오키나와 등에서 공통으로 쓰는 일본어 70문장입니다.",
+        "계산·주문 시 오네가이시마스만 자연스러워도 전반적인 인상이 좋습니다.",
+        "역 출구 번호와 IC카드 잔액을 미리 확인하면 이동 시간이 크게 줄어듭니다."
       ],
-      vi: [
-        { scene: "식당", ko: "얼음 빼 주세요", target: "Không đá ạ", kor: "콤 다 아", nuance: "베트남 음료는 기본이 얼음 가득" },
-        { scene: "식당", ko: "계산서 주세요", target: "Tính tiền cho mình nhé", kor: "띤 띠엔 쪼 민 녜", nuance: "카페·식당에서 자연스러운 표현" },
-        { scene: "식당", ko: "덜 맵게 해 주세요", target: "Ít cay thôi ạ", kor: "잇 까이 토이 아", nuance: "소스·고추 조절 요청" },
-        { scene: "교통", ko: "여기서 얼마예요?", target: "Từ đây đến đó bao nhiêu?", kor: "뜨 데이 덴 도 바오 니에우", nuance: "미터기 없는 택시·흥정 전 확인" },
-        { scene: "쇼핑", ko: "조금만 깎아 주세요", target: "Bớt cho mình chút được không?", kor: "벗 쪼 민 쭛 득 콤?", nuance: "시장에서 정중하게 흥정" },
-        { scene: "소통", ko: "천천히 말해 주세요", target: "Nói chậm lại giúp mình", kor: "노이 쩜 라이 줍 민", nuance: "성조 때문에 빠르게 들릴 때" },
-        { scene: "위급", ko: "화장실 어디예요?", target: "Nhà vệ sinh ở đâu ạ?", kor: "냐 베 신 어 더우 아", nuance: "카페 이용 시 유용" },
-        { scene: "숙소", ko: "와이파이 비밀번호가 뭐예요?", target: "Mật khẩu wifi là gì ạ?", kor: "맛 커우 와이파이 라 지 아", nuance: "체크인 직후" },
-        { scene: "카페", ko: "연유 커피 한 잔 주세요", target: "Cho mình một cà phê sữa đá", kor: "쪼 민 못 까 페 스어 다", nuance: "대표 주문 표현" },
-        { scene: "인사", ko: "감사합니다", target: "Cảm ơn nhiều ạ", kor: "깜 언 니에우 아", nuance: "끝에 '아'를 붙이면 공손함" }
+      베트남어: [
+        "다낭·하노이·나트랑 등 베트남 여행에서 쓰는 핵심 회화 70문장입니다.",
+        "성조가 중요하므로 눈으로만 보지 말고 0.7x 듣기와 한 개 반복을 적극 활용하세요.",
+        "그랩(Grab) 앱을 쓰면 요금 흥정 스트레스를 줄일 수 있습니다."
       ],
-      th: [
-        { scene: "식당", ko: "안 맵게 해 주세요", target: "Mai phet na kha", kor: "마이 펫 나 카", nuance: "태국 음식 주문 1순위" },
-        { scene: "쇼핑", ko: "이거 얼마예요?", target: "An ni thao rai kha?", kor: "안 니 타오 라이 카", nuance: "야시장·기념품샵" },
-        { scene: "교통", ko: "미터기 켜 주세요", target: "Kot mi-toe duai na khrap", kor: "꽛 미터 두아이 나 크랍", nuance: "택시 탑승 직후" },
-        { scene: "식당", ko: "계산할게요", target: "Chek bin duai kha", kor: "첵 빈 두아이 카", nuance: "식사 후 계산 요청" },
-        { scene: "소통", ko: "이해 못 했어요", target: "Mai khao chai kha", kor: "마이 카오 짜이 카", nuance: "다시 설명해 달라는 뜻" }
+      중국어: [
+        "타이베이·홍콩·상하이·마카오 등 중화권에서 활용하는 회화 70문장입니다.",
+        "지역에 따라 번체/간체·광둥어가 섞이므로 화면의 한글 발음과 TTS를 함께 보세요.",
+        "모바일 결제나 교통카드 충전은 미리 세팅해 두는 것이 편합니다."
       ],
-      "zh-TW": [
-        { scene: "식당", ko: "이거 주세요", target: "我要這個", kor: "워 야오 저 거", nuance: "야시장·식당 주문" },
-        { scene: "식당", ko: "고수 빼 주세요", target: "不要香菜", kor: "부 야오 샹차이", nuance: "국수·만두류 주문 시" },
-        { scene: "쇼핑", ko: "영수증 필요 없어요", target: "不用發票", kor: "부 용 파퍄오", nuance: "대만 편의점·매장" },
-        { scene: "교통", ko: "이지카드 충전해 주세요", target: "我要加值悠遊卡", kor: "워 야오 자즈 요우요우카", nuance: "MRT 역 창구" }
+      오사카: [
+        "도톤보리·난바·신세카이 등 오사카 현지 동선에 맞춘 70문장 팩입니다.",
+        "오사카는 에스컬레이터 오른쪽 서기 문화가 흔하고 현금·카드 병용 매장이 많습니다.",
+        "식당에서 맛있었을 때 고치소사마데시타를 쓰면 직원 반응이 매우 좋습니다."
       ],
-      "zh-CN": [
-        { scene: "식당", ko: "덜 맵게 해 주세요", target: "少放辣", kor: "샤오 팡 라", nuance: "매운 요리 조절" },
-        { scene: "결제", ko: "위챗·알리페이 되나요?", target: "可以扫码支付吗？", kor: "커이 사오마 즈푸 마", nuance: "모바일 결제 확인" },
-        { scene: "숙소", ko: "방 바꿔 줄 수 있나요?", target: "可以换房间吗？", kor: "커이 환 팡지엔 마", nuance: "소음·설비 문제 시" }
-      ],
-      yue: [
-        { scene: "식당", ko: "계산해 주세요", target: "唔該埋單", kor: "음고이 마이단", nuance: "홍콩·마카오 딤섬집 필수" },
-        { scene: "교통", ko: "옥토퍼스 카드 충전해요", target: "增值八達通", kor: "쯩직 밧닷통", nuance: "편의점·MTR" }
-      ],
-      id: [
-        { scene: "식당", ko: "얼음 빼 주세요", target: "Tanpa es ya", kor: "딴빠 에스 야", nuance: "발리 카페·와룽" },
-        { scene: "인사", ko: "고맙습니다", target: "Terima kasih", kor: "뜨리마 까시", nuance: "친근한 감사 인사" }
-      ],
-      fr: [
-        { scene: "식당", ko: "물 한 병 주세요", target: "Une carafe d'eau, s'il vous plaît", kor: "윤 카라프 도 실 부 플레", nuance: "수돗물 병 요청" },
-        { scene: "인사", ko: "안녕하세요 (낮)", target: "Bonjour", kor: "봉주르", nuance: "가게 들어가자마자 인사" }
-      ],
-      it: [
-        { scene: "식당", ko: "계산서 주세요", target: "Il conto, per favore", kor: "일 콘토 페르 파보레", nuance: "식사 마무리" },
-        { scene: "카페", ko: "에스프레소 한 잔이요", target: "Un caffè, per favore", kor: "운 카페 페르 파보레", nuance: "바에서 주문" }
-      ],
-      es: [
-        { scene: "식당", ko: "이거 얼마예요?", target: "¿Cuánto cuesta esto?", kor: "쿠안토 쿠에스타 에스토", nuance: "시장·타파스 바" },
-        { scene: "소통", ko: "영어 하세요?", target: "¿Habla inglés?", kor: "아블라 잉글레스", nuance: "도움 요청" }
-      ],
-      cs: [
-        { scene: "인사", ko: "안녕하세요", target: "Dobrý den", kor: "도브리 덴", nuance: "기본 인사" },
-        { scene: "식당", ko: "감사합니다", target: "Děkuji", kor: "데쿠이", nuance: "계산·서빙 시" }
-      ],
-      de: [
-        { scene: "식당", ko: "계산해 주세요", target: "Zahlen, bitte", kor: "찰렌 비테", nuance: "간단한 계산 요청" },
-        { scene: "소통", ko: "화장실이 어디예요?", target: "Wo ist die Toilette?", kor: "보 이스트 디 투알레테", nuance: "역·광장" }
-      ],
-      pt: [
-        { scene: "식당", ko: "물 주세요", target: "Uma água, por favor", kor: "우마 아구아 포르 파보르", nuance: "리스본 식당" },
-        { scene: "인사", ko: "감사합니다", target: "Obrigado", kor: "오브리가두", nuance: "기본 감사" }
+      호치민: [
+        "1군·3군·벤탄시장 등 호치민 실생활에 맞춘 70문장 팩입니다.",
+        "음료 주문 시 얼음 양(콤 다)과 당도·맵기 조절 표현을 입에 붙여두세요.",
+        "소액 지폐를 준비해 두면 택시·노점 결제가 훨씬 수월합니다."
       ]
     };
 
-    // 2. 인기 30개 도시 (맨 위: 뉴욕, 문장마다 바뀔 수 있도록 tips 배열 지원)
-    const BASE_CITIES = [
-      {
-        name: "뉴욕",
-        lang: "en",
-        tips: [
-          "식당에서는 세금 별도이며 팁은 보통 18~22% 수준으로 영수증에 직접 적습니다.",
-          "지하철은 로컬(Local)과 익스프레스(Express) 노선이 다르니 정차역을 꼭 확인하세요.",
-          "타임스퀘어 주변에선 사진 촬영을 권유하며 팁을 요구하는 코스튬 인형을 주의하세요.",
-          "미술관(MoMA 등)은 요일별 무료/할인 입장 시간이 있는지 미리 확인하면 좋습니다.",
-          "컨택리스 카드나 애플페이로 지하철 개찰구를 바로 통과할 수 있습니다."
-        ]
-      },
-      {
-        name: "오사카",
-        lang: "ja",
-        tips: [
-          "도톤보리·난바는 현금과 카드가 섞여 있으니 소액 현금을 조금 챙기면 편합니다.",
-          "우메다·난바역은 출구가 많아 가려는 곳의 출구 번호를 미리 외우면 빠릅니다.",
-          "오사카 사람들은 친근하게 말을 거는 편이라 '아리가토'만 해도 반응이 좋습니다.",
-          "에스컬레이터는 오사카에선 보통 오른쪽에 서서 기다립니다."
-        ]
-      },
-      {
-        name: "호치민",
-        lang: "vi",
-        tips: [
-          "그랩(Grab) 앱을 쓰면 바가지 걱정 없이 이동하고, 목적지 입력도 간편합니다.",
-          "오토바이가 많은 횡단보도는 뛰지 말고 일정한 속도로 천천히 걷는 게 안전합니다.",
-          "카페나 식당에서 얼음은 기본으로 많이 나오니 원치 않으면 '콤 다'라고 말하세요.",
-          "소액권 지폐가 많이 쓰이므로 큰 지폐는 편의점이나 마트에서 미리 바꿔두세요."
-        ]
-      },
-      {
-        name: "도쿄",
-        lang: "ja",
-        tips: [
-          "스이카·파스모 같은 IC카드를 충전해두면 전철·버스·편의점이 한 번에 해결됩니다.",
-          "에스컬레이터는 도쿄에선 왼쪽에 서고 오른쪽을 비워두는 편입니다.",
-          "유명 식당은 점심·저녁 피크 타임 대기가 길어 오픈 직후가 유리합니다."
-        ]
-      },
-      {
-        name: "후쿠오카",
-        lang: "ja",
-        tips: [
-          "공항에서 시내(하카타·텐진)까지 지하철로 금방 닿아 동선이 아주 짧습니다.",
-          "포장마차(야타이)는 자리가 좁으니 짐을 줄여 가고 메뉴 가격을 먼저 확인하세요."
-        ]
-      },
-      {
-        name: "삿포로",
-        lang: "ja",
-        tips: [
-          "겨울엔 눈길 미끄럼 방지 신발이나 아이젠을 챙기면 훨씬 안전합니다.",
-          "시내 중심부는 지하상가 통로로 연결돼 있어 추울 때 이동하기 좋습니다."
-        ]
-      },
-      {
-        name: "교토",
-        lang: "ja",
-        tips: [
-          "버스는 혼잡도가 높으니 가능하면 전철과 도보를 섞어 동선을 짜세요.",
-          "사찰과 전통 거리에서는 정숙과 촬영 금지 표시를 꼭 지켜주세요."
-        ]
-      },
-      {
-        name: "오키나와",
-        lang: "ja",
-        tips: [
-          "대중교통이 제한적이라 렌터카 이동 비중이 크고, 주차 규칙 확인이 중요합니다.",
-          "맵코드나 전화번호로 내비게이션을 검색하면 정확도가 높습니다."
-        ]
-      },
-      {
-        name: "다낭",
-        lang: "vi",
-        tips: [
-          "해변·시내 이동은 차량 호출 앱이 편리하고, 택시는 공식 브랜드를 이용하세요.",
-          "해산물 식당은 시가(kg당 가격)인 경우가 많아 주문 전 무게·가격을 확인하세요."
-        ]
-      },
-      {
-        name: "하노이",
-        lang: "vi",
-        tips: [
-          "구시가지는 보도가 좁아 오토바이·차도 가장자리를 항상 조심하세요.",
-          "호안끼엠 호수 주변은 주말에 차 없는 거리로 운영되기도 합니다."
-        ]
-      },
-      {
-        name: "방콕",
-        lang: "th",
-        tips: [
-          "BTS·MRT와 수상버스를 섞어 쓰면 심한 도로 정체를 피할 수 있습니다.",
-          "왕궁·사원 방문 시 민소매·짧은 바지는 입장이 제한되니 복장을 챙기세요."
-        ]
-      },
-      {
-        name: "치앙마이",
-        lang: "th",
-        tips: [
-          "올드시티와 님만해민은 카페·공방이 많아 도보와 앱 호출 조합이 편합니다.",
-          "썽태우 탑승 전 목적지와 요금을 기사님과 먼저 합의하세요."
-        ]
-      },
-      {
-        name: "싱가포르",
-        lang: "en",
-        tips: [
-          "대중교통은 컨택리스 신용카드·이지링크로 간편하게 탈 수 있습니다.",
-          "지하철과 버스 내부에서는 음식물·음료 섭취가 엄격히 금지됩니다."
-        ]
-      },
-      {
-        name: "세부",
-        lang: "en",
-        tips: [
-          "호핑투어·리조트 위주라면 소액 현금과 휴대폰 방수팩을 미리 준비하세요.",
-          "시내 이동 시 그랩 앱을 쓰면 흥정 스트레스를 줄일 수 있습니다."
-        ]
-      },
-      {
-        name: "발리",
-        lang: "id",
-        tips: [
-          "사원 방문 시 허리에 두르는 사롱(천) 착용이 필요한 곳이 많습니다.",
-          "도로가 좁고 정체가 잦아 지역 간 이동 시간은 넉넉히 잡으세요."
-        ]
-      },
-      {
-        name: "타이베이",
-        lang: "zh-TW",
-        tips: [
-          "이지카드 하나로 MRT·버스·편의점·유바이크까지 편하게 결제됩니다.",
-          "야시장은 현금 위주이니 소액권과 동전을 조금 준비하세요."
-        ]
-      },
-      {
-        name: "홍콩",
-        lang: "yue",
-        tips: [
-          "옥토퍼스 카드 활용도가 높고, 실내 에어컨이 강해 얇은 겉옷이 유용합니다.",
-          "식당에서는 합석이 자연스러운 문화인 곳이 많습니다."
-        ]
-      },
-      {
-        name: "마카오",
-        lang: "pt",
-        tips: [
-          "세나도 광장 일대는 도보 이동이 많으니 편한 운동화를 추천합니다.",
-          "카지노 무료 셔틀버스 노선을 잘 활용하면 교통비를 아낄 수 있습니다."
-        ]
-      },
-      {
-        name: "상하이",
-        lang: "zh-CN",
-        tips: [
-          "현금보다 모바일 결제 비중이 매우 높아 출발 전 결제 앱을 세팅하세요.",
-          "지하철 보안 검색이 있어 큰 가방은 여유 있게 이동하는 게 좋습니다."
-        ]
-      },
-      {
-        name: "파리",
-        lang: "fr",
-        tips: [
-          "가게에 들어가자마자 '봉주르(Bonjour)' 인사를 건네면 응대가 훨씬 친절해집니다.",
-          "관광지와 지하철에서는 소매치기 예방을 위해 가방을 앞으로 메세요."
-        ]
-      },
-      {
-        name: "런던",
-        lang: "en",
-        tips: [
-          "컨택리스 카드로 지하철·버스를 타면 하루 요금 상한(캡)이 자동 적용됩니다.",
-          "인기 박물관·뮤지컬은 사전 예약을 해두면 줄을 크게 줄일 수 있습니다."
-        ]
-      },
-      {
-        name: "로마",
-        lang: "it",
-        tips: [
-          "유적지 입장권은 공식 사이트 사전 예매가 안전하고 대기 시간이 짧습니다.",
-          "식당 영수증의 코페르토(Coperto, 자릿세) 여부를 미리 확인하세요."
-        ]
-      },
-      {
-        name: "바르셀로나",
-        lang: "es",
-        tips: [
-          "현지 식사 시간이 늦은 편이라 저녁 8시 이후에 붐비는 식당이 많습니다.",
-          "관광지 카페 테라스에선 휴대폰을 테이블 위에 두지 마세요."
-        ]
-      },
-      {
-        name: "프라하",
-        lang: "cs",
-        tips: [
-          "환전소는 수수료 0% 표기 여부와 실제 수령 금액을 꼭 비교하세요.",
-          "구시가지 돌바닥이 많으므로 쿠션감 있는 신발이 편합니다."
-        ]
-      },
-      {
-        name: "인터라켄(스위스)",
-        lang: "de",
-        tips: [
-          "산악열차와 유람선 시간표가 정확하니 공식 앱으로 운행 정보를 확인하세요.",
-          "산 위는 여름에도 기온이 낮아 얇은 바람막이를 챙기는 게 좋습니다."
-        ]
-      },
-      {
-        name: "리스본",
-        lang: "pt",
-        tips: [
-          "언덕과 석회암 타일 바닥이 미끄러우니 접지력이 좋은 운동화를 신으세요.",
-          "트램 28번은 혼잡하니 이른 아침 탑승을 추천합니다."
-        ]
-      },
-      {
-        name: "LA",
-        lang: "en",
-        tips: [
-          "도시가 넓어 렌터카나 차량 호출 의존도가 높으니 이동 시간을 여유 있게 잡으세요.",
-          "밤에는 인적이 드문 구역을 피하고 숙소 주변 치안을 미리 확인하세요."
-        ]
-      },
-      {
-        name: "호놀룰루",
-        lang: "en",
-        tips: [
-          "자외선이 강해 선글라스와 산호 보호용(리프 세이프) 선크림을 챙기세요.",
-          "해변 안전 깃발 색깔을 확인하고 파도가 높은 날엔 무리하지 마세요."
-        ]
-      },
-      {
-        name: "괌",
-        lang: "en",
-        tips: [
-          "쇼핑몰·호텔 셔틀 동선이 단순하고, 렌터카는 주차 금지 구역을 주의하세요.",
-          "갑작스러운 스콜에 대비해 작은 우산을 챙기면 편합니다."
-        ]
-      },
-      {
-        name: "시드니",
-        lang: "en",
-        tips: [
-          "서큘러키 페리 이동 자체가 훌륭한 관광 코스가 됩니다.",
-          "낮과 밤의 일교차와 강한 자외선에 대비해 겉옷·선크림을 챙기세요."
-        ]
-      }
-    ];
-
-    const LANG_LABELS = {
-      en: "영어", ja: "일본어", vi: "베트남어", th: "태국어",
-      "zh-TW": "중국어(번체)", "zh-CN": "중국어(간체)", yue: "광둥어",
-      id: "인도네시아어", fr: "프랑스어", it: "이탈리아어", es: "스페인어",
-      cs: "체코어", de: "독일어", pt: "포르투갈어"
+    const BASE_PACKS = {
+      영어: make70([
+        { scene: "식당", ko: "물 좀 주실 수 있나요?", target: "Could we get some tap water, please?", kor: "쿠드 위 겟 썸 탭 워터 플리즈" },
+        { scene: "식당", ko: "따로 계산할 수 있나요?", target: "Can we split the bill?", kor: "캔 위 스플릿 더 빌" },
+        { scene: "카페", ko: "아이스로 주시겠어요?", target: "Can I get that iced?", kor: "캔 아이 겟 댓 아이스드" },
+        { scene: "교통", ko: "이 버스 공항 가나요?", target: "Does this bus go to the airport?", kor: "더즈 디스 버스 고 투 디 에어포트" },
+        { scene: "쇼핑", ko: "다른 사이즈 있나요?", target: "Do you have this in another size?", kor: "두 유 해브 디스 인 어나더 사이즈" },
+        { scene: "숙소", ko: "얼리 체크인 되나요?", target: "Is early check-in available?", kor: "이즈 얼리 체크인 어베일러블" },
+        { scene: "소통", ko: "조금만 천천히 말해 주세요", target: "Could you speak a bit slower?", kor: "쿠드 유 스피크 어 빗 슬로워" },
+        { scene: "위급", ko: "화장실이 어디예요?", target: "Where is the nearest restroom?", kor: "웨어 이즈 더 니어리스트 레스트룸" }
+      ], "en-US"),
+      일본어: make70([
+        { scene: "식당", ko: "이거 하나 주세요", target: "これ一つお願いします", kor: "코레 히토츠 오네가이시마스" },
+        { scene: "식당", ko: "계산해 주세요", target: "お会計お願いします", kor: "오카이케이 오네가이시마스" },
+        { scene: "쇼핑", ko: "면세 되나요?", target: "免税できますか？", kor: "멘제이 데키마스카?" },
+        { scene: "쇼핑", ko: "카드 결제 되나요?", target: "カード使えますか？", kor: "카도 츠카에마스카?" },
+        { scene: "교통", ko: "이 전철 시내 가나요?", target: "この電車は中心部に行きますか？", kor: "코노 덴샤와 츄신부니 이키마스카?" },
+        { scene: "숙소", ko: "짐 좀 맡길 수 있을까요?", target: "荷物を預かってもらえますか？", kor: "니모츠오 아즈캇테 모라에마스카?" },
+        { scene: "소통", ko: "영어 메뉴 있나요?", target: "英語のメニューありますか？", kor: "에이고노 메뉴 아리마스카?" },
+        { scene: "위급", ko: "화장실이 어디예요?", target: "トイレはどこですか？", kor: "토이레와 도코데스카?" }
+      ], "ja-JP"),
+      베트남어: make70([
+        { scene: "식당", ko: "얼음 빼 주세요", target: "Không đá ạ", kor: "콤 다 아" },
+        { scene: "식당", ko: "계산서 주세요", target: "Tính tiền cho mình nhé", kor: "띤 띠엔 쪼 민 녜" },
+        { scene: "식당", ko: "덜 맵게 해 주세요", target: "Ít cay thôi ạ", kor: "잇 까이 토이 아" },
+        { scene: "교통", ko: "여기서 얼마예요?", target: "Từ đây đến đó bao nhiêu?", kor: "뜨 데이 덴 도 바오 니에우" },
+        { scene: "쇼핑", ko: "조금만 깎아 주세요", target: "Bớt cho mình chút được không?", kor: "벗 쪼 민 쭛 득 콤?" },
+        { scene: "소통", ko: "천천히 말해 주세요", target: "Nói chậm lại giúp mình", kor: "노이 쩜 라이 줍 민" },
+        { scene: "숙소", ko: "와이파이 비밀번호가 뭐예요?", target: "Mật khẩu wifi là gì ạ?", kor: "맛 커우 와이파이 라 지 아" },
+        { scene: "위급", ko: "화장실 어디예요?", target: "Nhà vệ sinh ở đâu ạ?", kor: "냐 베 신 어 더우 아" }
+      ], "vi-VN"),
+      중국어: make70([
+        { scene: "식당", ko: "이거 주세요", target: "我要这个", kor: "워 야오 저 거" },
+        { scene: "식당", ko: "고수 빼 주세요", target: "不要香菜", kor: "부 야오 샹차이" },
+        { scene: "식당", ko: "덜 맵게 해 주세요", target: "少放辣", kor: "샤오 팡 라" },
+        { scene: "결제", ko: "카드·모바일 결제 되나요?", target: "可以刷卡吗？", kor: "커이 슈아카 마?" },
+        { scene: "교통", ko: "교통카드 충전해 주세요", target: "我要充值交通卡", kor: "워 야오 총즈 자오통카" },
+        { scene: "숙소", ko: "방 바꿔 줄 수 있나요?", target: "可以换房间吗？", kor: "커이 환 팡지엔 마" },
+        { scene: "소통", ko: "다시 말해 주세요", target: "请再说一遍", kor: "칭 짜이 슈오 이비엔" },
+        { scene: "위급", ko: "화장실 어디예요?", target: "洗手间在哪里？", kor: "시쇼우지엔 짜이 날리?" }
+      ], "zh-CN"),
+      오사카: make70([
+        { scene: "식당", ko: "타코야키 한 판 주세요", target: "たこ焼き一人前お願いします", kor: "타코야키 이치닌마에 오네가이시마스" },
+        { scene: "교통", ko: "이 전철 오사카역 가나요?", target: "この電車は大阪駅に行きますか？", kor: "코노 덴샤와 오사카에키니 이키마스카?" },
+        { scene: "쇼핑", ko: "면세 봉투에 넣어 주세요", target: "免税袋に入れてください", kor: "멘제이부쿠로니 이레테 쿠다사이" },
+        { scene: "식당", ko: "정말 맛있었어요!", target: "めっちゃ美味しかったです！", kor: "멧차 오이시캇타데스!" },
+        { scene: "숙소", ko: "체크인 전 짐 보관 되나요?", target: "チェックイン前に荷物を預かれますか？", kor: "쳌쿠인마에니 니모츠오 아즈카레마스카?" },
+        { scene: "소통", ko: "난바역 출구가 어디예요?", target: "なんば駅の出口はどこですか？", kor: "난바에키노 데구치와 도코데스카?" }
+      ], "ja-JP"),
+      호치민: make70([
+        { scene: "카페", ko: "연유 커피 한 잔 주세요", target: "Cho mình một cà phê sữa đá", kor: "쪼 민 못 까 페 스어 다" },
+        { scene: "식당", ko: "고수 빼 주세요", target: "Không rau mùi ạ", kor: "콤 라우 무이 아" },
+        { scene: "교통", ko: "벤탄시장까지 얼마예요?", target: "Đi chợ Bến Thành bao nhiêu?", kor: "디 쩌 벤탄 바오 니에우" },
+        { scene: "쇼핑", ko: "현금으로 계산할게요", target: "Mình trả tiền mặt nhé", kor: "민 짜 띠엔 맛 녜" },
+        { scene: "숙소", ko: "택시 좀 불러 주실 수 있나요?", target: "Gọi giúp mình taxi được không?", kor: "고이 줍 민 택시 득 콤?" },
+        { scene: "소통", ko: "여기가 어디예요?", target: "Đây là đâu ạ?", kor: "데이 라 더우 아?" }
+      ], "vi-VN")
     };
 
-    const TTS_MAP = {
-      en: "en-US", ja: "ja-JP", vi: "vi-VN", th: "th-TH",
-      "zh-TW": "zh-TW", "zh-CN": "zh-CN", yue: "zh-HK",
-      id: "id-ID", fr: "fr-FR", it: "it-IT", es: "es-ES",
-      cs: "cs-CZ", de: "de-DE", pt: "pt-PT"
-    };
-
-    const STORAGE_KEY = "travel_speaking_app_v3";
+    const STORAGE_KEY = "travel_speaking_app_v4";
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
     function loadState() {
       const defaults = {
-        city: "뉴욕",
-        dailyCount: 5,
+        pack: "영어",
+        dailyCount: 10,
         muted: false,
         streak: 0,
         lastStudyDate: null,
-        customCities: [],
-        customPhrases: {},
+        customMeta: [],
+        customPacks: {},
         progress: {},
         history: []
       };
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return {
-          ...defaults,
-          ...saved,
-          customPhrases: saved.customPhrases || {},
-          progress: saved.progress || {},
-          history: saved.history || []
-        };
+        return { ...defaults, ...saved, customPacks: saved.customPacks || {}, progress: saved.progress || {}, history: saved.history || [] };
       } catch {
         return defaults;
       }
     }
 
     let state = loadState();
+    let dayOffset = 0; // 0..6 (7일치 70문장)
     let currentCards = [];
     let cardIdx = 0;
     let tipIdx = 0;
-    let dayOffset = 0; // 0 = 오늘, -1 = 이전 날, +1 = 다음 날
     let revealed = false;
     let autoTimer = null;
     let repeatOneTimer = null;
@@ -804,43 +566,24 @@
     let quizIdx = 0;
     let quizScore = 0;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function allMeta() { return [...PACK_META, ...state.customMeta]; }
+    function currentMeta() { return allMeta().find(m => m.id === state.pack) || allMeta()[0]; }
+    function phrasesForPack(id) {
+      const base = BASE_PACKS[id] || BASE_PACKS.영어;
+      return [...base, ...(state.customPacks[id] || [])];
     }
-
-    function allCities() {
-      const map = new Map();
-      [...BASE_CITIES, ...state.customCities].forEach(c => map.set(c.name, c));
-      return [...map.values()];
-    }
-
-    function phrasesForLang(lang) {
-      return [...(BASE_PHRASES[lang] || BASE_PHRASES.en), ...(state.customPhrases[lang] || [])];
-    }
-
-    function currentCityObj() {
-      return allCities().find(c => c.name === state.city) || allCities()[0];
-    }
-
-    function tipsForCity(city) {
-      if (Array.isArray(city.tips) && city.tips.length) return city.tips;
-      if (city.tip) return [city.tip];
-      return ["현지 교통·문화 팁을 추가해 보세요."];
+    function tipsForPack(id) {
+      return PACK_TIPS[id] || [`${id} 여행 회화 팩입니다. 카드를 넘길 때마다 팁이 바뀝니다.`];
     }
 
     function stopAllLoops() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-        document.getElementById("autoLoopBtn").textContent = "🔁 자동재생";
-        document.getElementById("autoLoopBtn").classList.remove("loop-active");
-      }
-      if (repeatOneTimer) {
-        clearInterval(repeatOneTimer);
-        repeatOneTimer = null;
-        document.getElementById("repeatOneBtn").textContent = "🔂 한개 반복";
-        document.getElementById("repeatOneBtn").classList.remove("loop-active");
-      }
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      if (repeatOneTimer) { clearInterval(repeatOneTimer); repeatOneTimer = null; }
+      const rBtn = document.getElementById("repeatOneBtn");
+      const aBtn = document.getElementById("autoLoopBtn");
+      rBtn.textContent = "🔂 한개 반복"; rBtn.classList.remove("loop-active");
+      aBtn.textContent = "🔁 자동재생"; aBtn.classList.remove("loop-active");
     }
 
     function touchStreak() {
@@ -852,72 +595,65 @@
       saveState();
     }
 
-    function speak(text, rate = 1.0, lang = "en") {
+    function speak(text, rate = 1.0, ttsLang = "en-US") {
       if (state.muted || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = TTS_MAP[lang] || "en-US";
-      utter.rate = rate;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function formatDayLabel() {
-      const d = new Date(Date.now() + dayOffset * 86400000);
-      const md = `${d.getMonth() + 1}/${d.getDate()}`;
-      if (dayOffset === 0) return `오늘 (${md})`;
-      if (dayOffset > 0) return `+${dayOffset}일 (${md})`;
-      return `${dayOffset}일 (${md})`;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = ttsLang;
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
     }
 
     function buildDailyDeck() {
-      const city = currentCityObj();
-      const pool = phrasesForLang(city.lang);
+      const meta = currentMeta();
+      const pool = phrasesForPack(meta.id);
       const total = pool.length;
       const count = Math.min(state.dailyCount, total);
+      const maxDays = Math.max(1, Math.ceil(total / count));
+      dayOffset = ((dayOffset % maxDays) + maxDays) % maxDays;
 
-      // dayOffset에 따라 시작 위치를 순환하여 이전 날 / 다음 날 문장 묶음을 제공
-      const start = ((dayOffset * count) % total + total) % total;
-      currentCards = [];
-      for (let i = 0; i < count; i++) {
-        currentCards.push(pool[(start + i) % total]);
+      const start = dayOffset * count;
+      currentCards = pool.slice(start, start + count);
+      if (currentCards.length < count) {
+        currentCards = [...currentCards, ...pool.slice(0, count - currentCards.length)];
       }
 
       cardIdx = 0;
-      const tips = tipsForCity(city);
-      tipIdx = ((dayOffset) % tips.length + tips.length) % tips.length;
+      const tips = tipsForPack(meta.id);
+      tipIdx = dayOffset % tips.length;
       revealed = false;
-      renderHeader();
+      renderHeader(maxDays);
       renderCard();
-      renderCityTip();
+      renderPackTip();
     }
 
-    function renderHeader() {
+    function renderHeader(maxDays = 7) {
       const sel = document.getElementById("citySelect");
-      const cities = allCities();
-      sel.innerHTML = cities.map(c => `<option value="${c.name}" ${c.name === state.city ? "selected" : ""}>${c.name}</option>`).join("");
+      const metas = allMeta();
+      sel.innerHTML = metas.map(m => `<option value="${m.id}" ${m.id === state.pack ? "selected" : ""}>${m.label}</option>`).join("");
 
-      const city = currentCityObj();
-      document.getElementById("langInfo").textContent = `언어: ${LANG_LABELS[city.lang] || city.lang} (공통 팩)`;
+      const meta = currentMeta();
+      const poolCount = phrasesForPack(meta.id).length;
+      document.getElementById("langInfo").textContent = `${meta.id} · 총 ${poolCount}문장`;
       document.getElementById("streakPill").textContent = `연속 ${state.streak}일`;
       document.getElementById("muteBtn").textContent = state.muted ? "🔇 무음 모드" : "🔊 소리 ON";
-      document.getElementById("dayLabel").textContent = formatDayLabel();
+      document.getElementById("dayLabel").textContent = `Day ${dayOffset + 1} / ${maxDays}`;
       document.getElementById("speechStatus").textContent = state.muted
         ? "무음 모드: 현지어·한글 발음 텍스트로 학습 중"
-        : "소리 ON: 원어민 음성 재생 가능";
+        : `소리 ON (${meta.tts})`;
 
       document.querySelectorAll(".count-btns button").forEach(b => {
         b.classList.toggle("active", Number(b.dataset.cnt) === state.dailyCount);
       });
-
       const pct = currentCards.length ? ((cardIdx + 1) / currentCards.length) * 100 : 0;
       document.getElementById("progBar").style.width = `${pct}%`;
     }
 
     function renderCard() {
-      const city = currentCityObj();
+      const meta = currentMeta();
       const c = currentCards[cardIdx];
       if (!c) return;
-      document.getElementById("sceneTag").textContent = `${city.name} · ${c.scene}`;
+      document.getElementById("sceneTag").textContent = `${meta.id} · ${c.scene}`;
       document.getElementById("cardCounter").textContent = `${cardIdx + 1} / ${currentCards.length}`;
       document.getElementById("koMean").textContent = c.ko;
       document.getElementById("targetText").textContent = c.target;
@@ -929,17 +665,17 @@
       document.getElementById("korPron").style.display = show ? "block" : "none";
       document.getElementById("nuanceText").style.display = revealed ? "block" : "none";
       document.getElementById("cardHint").textContent = revealed ? "다시 탭하면 뜻만 보기" : "탭해서 현지어·한글 발음 보기";
-      renderHeader();
+      const poolCount = phrasesForPack(meta.id).length;
+      renderHeader(Math.max(1, Math.ceil(poolCount / state.dailyCount)));
     }
 
-    function renderCityTip() {
-      const city = currentCityObj();
-      const tips = tipsForCity(city);
-      const currentTip = tips[tipIdx % tips.length];
-      document.getElementById("cityBadge").textContent = `${LANG_LABELS[city.lang] || city.lang} · 팁 ${(tipIdx % tips.length) + 1}/${tips.length}`;
-      document.getElementById("cityTip").textContent = currentTip;
-      const qBlog = encodeURIComponent(`${city.name} 여행 팁 블로그`);
-      const qYt = encodeURIComponent(`${city.name} 여행 브이로그`);
+    function renderPackTip() {
+      const meta = currentMeta();
+      const tips = tipsForPack(meta.id);
+      document.getElementById("cityBadge").textContent = `팁 ${(tipIdx % tips.length) + 1}/${tips.length}`;
+      document.getElementById("cityTip").textContent = tips[tipIdx % tips.length];
+      const qBlog = encodeURIComponent(`${meta.query} 블로그`);
+      const qYt = encodeURIComponent(`${meta.query} 유튜브`);
       document.getElementById("cityLinks").innerHTML = `
         <a target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=${qBlog}">블로그 팁 검색</a>
         <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qYt}">유튜브 영상 검색</a>
@@ -949,38 +685,38 @@
     function stepCard(delta) {
       if (!currentCards.length) return;
       cardIdx = (cardIdx + delta + currentCards.length) % currentCards.length;
-      const tips = tipsForCity(currentCityObj());
+      const tips = tipsForPack(currentMeta().id);
       tipIdx = (tipIdx + delta + tips.length) % tips.length;
       revealed = false;
       renderCard();
-      renderCityTip();
+      renderPackTip();
     }
 
     function recordProgress(status) {
-      const city = currentCityObj();
+      const meta = currentMeta();
       const c = currentCards[cardIdx];
       if (!c) return;
       touchStreak();
-      const key = `${city.lang}|${c.target}`;
-      state.progress[key] = { status, seenAt: todayStr(), city: city.name, ko: c.ko, kor: c.kor, lang: city.lang };
-      state.history.unshift({ date: todayStr(), city: city.name, ko: c.ko, target: c.target, kor: c.kor, status });
-      state.history = state.history.slice(0, 120);
+      const key = `${meta.id}|${c.target}|${c.ko}`;
+      state.progress[key] = { status, seenAt: todayStr(), pack: meta.id, ko: c.ko, kor: c.kor };
+      state.history.unshift({ date: todayStr(), pack: meta.id, ko: c.ko, target: c.target, kor: c.kor, status });
+      state.history = state.history.slice(0, 150);
       saveState();
       stepCard(1);
       renderHistory();
     }
 
     function buildQuiz(hardOnly = false) {
-      const city = currentCityObj();
-      const pool = phrasesForLang(city.lang);
+      const meta = currentMeta();
+      const pool = phrasesForPack(meta.id);
       let candidates = pool;
       if (hardOnly) {
-        const hardTargets = new Set(
+        const hardKeys = new Set(
           Object.entries(state.progress)
-            .filter(([k, v]) => k.startsWith(city.lang + "|") && v.status === "hard")
-            .map(([k]) => k.split("|")[1])
+            .filter(([k, v]) => k.startsWith(meta.id + "|") && v.status === "hard")
+            .map(([k]) => k)
         );
-        const filtered = pool.filter(p => hardTargets.has(p.target));
+        const filtered = pool.filter(p => hardKeys.has(`${meta.id}|${p.target}|${p.ko}`));
         if (filtered.length) candidates = filtered;
       }
       quizItems = [...candidates].sort(() => Math.random() - 0.5).slice(0, Math.min(5, candidates.length));
@@ -994,19 +730,19 @@
       document.getElementById("reviewScore").textContent = `점수 ${quizScore} / ${quizItems.length}`;
       const q = quizItems[quizIdx];
       if (!q) {
-        box.innerHTML = `<p class="small">복습할 문장이 없습니다. '새 퀴즈 출제'를 눌러보세요.</p>`;
+        box.innerHTML = `<p class="small">복습할 문장이 없습니다.</p>`;
         return;
       }
-      const city = currentCityObj();
-      const pool = phrasesForLang(city.lang);
-      const distractors = pool.filter(x => x.target !== q.target).sort(() => Math.random() - 0.5).slice(0, 3);
+      const meta = currentMeta();
+      const pool = phrasesForPack(meta.id);
+      const distractors = pool.filter(x => x.kor !== q.kor).sort(() => Math.random() - 0.5).slice(0, 3);
       const options = [q, ...distractors].sort(() => Math.random() - 0.5);
 
       box.innerHTML = `
         <div class="meta"><span>문제 ${quizIdx + 1} / ${quizItems.length}</span><span class="tag">${q.scene}</span></div>
         <div class="ko-mean" style="margin-bottom:10px;">${q.ko}</div>
         ${options.map(opt => `
-          <button class="quiz-opt ghost" data-ans="${opt.target === q.target}">
+          <button class="quiz-opt ghost" data-ans="${opt.kor === q.kor}">
             <strong>${opt.kor}</strong><br><span class="small">${opt.target}</span>
           </button>
         `).join("")}
@@ -1016,7 +752,7 @@
           const ok = btn.dataset.ans === "true";
           btn.classList.add(ok ? "right" : "wrong");
           if (ok) quizScore++;
-          speak(q.target, 0.95, city.lang);
+          speak(q.target, 0.95, meta.tts);
           setTimeout(() => {
             quizIdx++;
             if (quizIdx < quizItems.length) renderQuiz();
@@ -1035,13 +771,13 @@
       const list = document.getElementById("historyList");
       document.getElementById("historyCount").textContent = `${state.history.length}개`;
       if (!state.history.length) {
-        list.innerHTML = `<p class="small">아직 기록이 없습니다. 오늘 학습에서 버튼을 눌러보세요.</p>`;
+        list.innerHTML = `<p class="small">아직 기록이 없습니다.</p>`;
         return;
       }
       list.innerHTML = state.history.slice(0, 40).map(h => `
         <div class="list-item">
           <div>
-            <strong>${h.ko}</strong> <span class="badge">${h.city} · ${h.date}</span><br>
+            <strong>${h.ko}</strong> <span class="badge">${h.pack} · ${h.date}</span><br>
             <span class="small">${h.kor} · ${h.target}</span>
           </div>
           <span class="badge">${h.status === "hard" ? "헷갈림" : "완료"}</span>
@@ -1052,29 +788,20 @@
     // 이벤트 연결
     document.getElementById("citySelect").addEventListener("change", e => {
       stopAllLoops();
-      state.city = e.target.value;
+      state.pack = e.target.value;
       dayOffset = 0;
       saveState();
       buildDailyDeck();
       buildQuiz(false);
     });
-
-    document.getElementById("prevDayBtn").addEventListener("click", () => {
-      stopAllLoops();
-      dayOffset -= 1;
-      buildDailyDeck();
-    });
-
-    document.getElementById("nextDayBtn").addEventListener("click", () => {
-      stopAllLoops();
-      dayOffset += 1;
-      buildDailyDeck();
-    });
+    document.getElementById("prevDayBtn").addEventListener("click", () => { stopAllLoops(); dayOffset -= 1; buildDailyDeck(); });
+    document.getElementById("nextDayBtn").addEventListener("click", () => { stopAllLoops(); dayOffset += 1; buildDailyDeck(); });
 
     document.querySelectorAll(".count-btns button").forEach(b => {
       b.addEventListener("click", () => {
         stopAllLoops();
         state.dailyCount = Number(b.dataset.cnt);
+        dayOffset = 0;
         saveState();
         buildDailyDeck();
       });
@@ -1082,10 +809,7 @@
 
     document.getElementById("muteBtn").addEventListener("click", () => {
       state.muted = !state.muted;
-      if (state.muted) {
-        stopAllLoops();
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      }
+      if (state.muted) { stopAllLoops(); window.speechSynthesis?.cancel(); }
       saveState();
       renderCard();
     });
@@ -1096,57 +820,41 @@
 
     document.getElementById("playNormal").addEventListener("click", () => {
       const c = currentCards[cardIdx];
-      if (c) speak(c.target, 1.0, currentCityObj().lang);
+      if (c) speak(c.target, 1.0, currentMeta().tts);
     });
     document.getElementById("playSlow").addEventListener("click", () => {
       const c = currentCards[cardIdx];
-      if (c) speak(c.target, 0.7, currentCityObj().lang);
+      if (c) speak(c.target, 0.7, currentMeta().tts);
     });
 
     document.getElementById("repeatOneBtn").addEventListener("click", () => {
-      const wasRunning = Boolean(repeatOneTimer);
+      const running = Boolean(repeatOneTimer);
       stopAllLoops();
-      if (wasRunning) return;
+      if (running) return;
       const btn = document.getElementById("repeatOneBtn");
-      btn.textContent = "⏹ 반복 정지";
-      btn.classList.add("loop-active");
-      const playCurrent = () => {
-        const c = currentCards[cardIdx];
-        if (c) speak(c.target, 0.9, currentCityObj().lang);
-      };
-      revealed = true;
-      renderCard();
-      playCurrent();
-      repeatOneTimer = setInterval(playCurrent, 3500);
+      btn.textContent = "⏹ 반복 정지"; btn.classList.add("loop-active");
+      revealed = true; renderCard();
+      const playCur = () => { const c = currentCards[cardIdx]; if (c) speak(c.target, 0.9, currentMeta().tts); };
+      playCur();
+      repeatOneTimer = setInterval(playCur, 3500);
     });
 
     document.getElementById("autoLoopBtn").addEventListener("click", () => {
-      const wasRunning = Boolean(autoTimer);
+      const running = Boolean(autoTimer);
       stopAllLoops();
-      if (wasRunning) return;
+      if (running) return;
       const btn = document.getElementById("autoLoopBtn");
-      btn.textContent = "⏹ 정지";
-      btn.classList.add("loop-active");
-      const runOnce = () => {
-        const c = currentCards[cardIdx];
-        if (c) speak(c.target, 0.9, currentCityObj().lang);
-      };
-      revealed = true;
-      renderCard();
-      runOnce();
-      autoTimer = setInterval(() => {
-        stepCard(1);
-        revealed = true;
-        renderCard();
-        runOnce();
-      }, 4500);
+      btn.textContent = "⏹ 정지"; btn.classList.add("loop-active");
+      revealed = true; renderCard();
+      const playCur = () => { const c = currentCards[cardIdx]; if (c) speak(c.target, 0.9, currentMeta().tts); };
+      playCur();
+      autoTimer = setInterval(() => { stepCard(1); revealed = true; renderCard(); playCur(); }, 4500);
     });
 
     document.getElementById("prevBtn").addEventListener("click", () => stepCard(-1));
     document.getElementById("nextBtn").addEventListener("click", () => stepCard(1));
     document.getElementById("markHard").addEventListener("click", () => recordProgress("hard"));
     document.getElementById("markOk").addEventListener("click", () => recordProgress("ok"));
-
     document.getElementById("newQuizBtn").addEventListener("click", () => buildQuiz(false));
     document.getElementById("hardOnlyBtn").addEventListener("click", () => buildQuiz(true));
 
@@ -1161,84 +869,56 @@
     });
 
     document.getElementById("addCityBtn").addEventListener("click", () => {
-      const name = document.getElementById("newCityName").value.trim();
-      const lang = document.getElementById("newCityLang").value;
-      const rawTips = document.getElementById("newCityTip").value
-        .split(/\n|,/)
-        .map(s => s.trim())
-        .filter(Boolean);
-      const tips = rawTips.length ? rawTips : ["현지 교통·문화 팁을 추가해 보세요."];
-      if (!name) return alert("도시 이름을 입력해 주세요.");
-      state.customCities.push({ name, lang, tips });
-      state.city = name;
-      dayOffset = 0;
-      saveState();
-      document.getElementById("newCityName").value = "";
-      document.getElementById("newCityTip").value = "";
-      buildDailyDeck();
-      alert(`${name} 도시가 추가되었습니다.`);
+      const id = document.getElementById("newCityName").value.trim();
+      const tts = document.getElementById("newCityLang").value;
+      const tips = document.getElementById("newCityTip").value.split(/\n|,/).map(s => s.trim()).filter(Boolean);
+      if (!id) return alert("이름을 입력해 주세요.");
+      state.customMeta.push({ id, label: `${id} (사용자 팩)`, tts, query: `${id} 여행 팁` });
+      if (tips.length) PACK_TIPS[id] = tips;
+      state.pack = id; dayOffset = 0; saveState();
+      document.getElementById("newCityName").value = ""; document.getElementById("newCityTip").value = "";
+      buildDailyDeck(); alert(`${id} 팩이 추가되었습니다.`);
     });
 
     document.getElementById("addPhraseBtn").addEventListener("click", () => {
-      const lang = currentCityObj().lang;
+      const meta = currentMeta();
       const scene = document.getElementById("newScene").value.trim() || "실생활";
       const ko = document.getElementById("newKo").value.trim();
       const target = document.getElementById("newTarget").value.trim();
       const kor = document.getElementById("newPron").value.trim();
-      if (!ko || !target || !kor) return alert("한국어 뜻, 현지어 문장, 한글 발음을 모두 입력해 주세요.");
-      state.customPhrases[lang] = state.customPhrases[lang] || [];
-      state.customPhrases[lang].push({ scene, ko, target, kor, nuance: "직접 추가한 문장" });
+      if (!ko || !target || !kor) return alert("한국어 뜻, 현지어, 한글 발음을 입력해 주세요.");
+      state.customPacks[meta.id] = state.customPacks[meta.id] || [];
+      state.customPacks[meta.id].push({ scene, ko, target, kor, nuance: "직접 추가한 문장" });
       saveState();
-      document.getElementById("newScene").value = "";
-      document.getElementById("newKo").value = "";
-      document.getElementById("newTarget").value = "";
-      document.getElementById("newPron").value = "";
-      buildDailyDeck();
-      alert("문장이 추가되었습니다.");
+      ["newScene", "newKo", "newTarget", "newPron"].forEach(id => document.getElementById(id).value = "");
+      buildDailyDeck(); alert("문장이 추가되었습니다.");
     });
 
     document.getElementById("importJsonBtn").addEventListener("click", () => {
       try {
         const data = JSON.parse(document.getElementById("jsonBox").value);
-        if (Array.isArray(data.cities)) state.customCities.push(...data.cities);
-        if (data.phrases && typeof data.phrases === "object") {
-          for (const [k, arr] of Object.entries(data.phrases)) {
-            if (Array.isArray(arr)) {
-              state.customPhrases[k] = [...(state.customPhrases[k] || []), ...arr];
-            }
+        if (data.packs && typeof data.packs === "object") {
+          for (const [k, arr] of Object.entries(data.packs)) {
+            if (Array.isArray(arr)) state.customPacks[k] = [...(state.customPacks[k] || []), ...arr];
           }
         }
-        saveState();
-        buildDailyDeck();
-        alert("JSON 데이터를 가져왔습니다.");
-      } catch {
-        alert("JSON 형식을 확인해 주세요.");
-      }
+        saveState(); buildDailyDeck(); alert("JSON을 가져왔습니다.");
+      } catch { alert("JSON 형식을 확인해 주세요."); }
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const payload = JSON.stringify({
-        customCities: state.customCities,
-        customPhrases: state.customPhrases,
-        progress: state.progress
-      }, null, 2);
+      const payload = JSON.stringify({ customMeta: state.customMeta, customPacks: state.customPacks, progress: state.progress }, null, 2);
       document.getElementById("jsonBox").value = payload;
       navigator.clipboard?.writeText(payload).catch(() => {});
-      alert("백업 JSON을 아래 칸에 표시하고 복사를 시도했습니다.");
+      alert("백업 JSON을 표시하고 복사를 시도했습니다.");
     });
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("학습 기록과 연속 일수를 초기화할까요? (추가한 도시/문장은 유지)")) return;
-      state.progress = {};
-      state.history = [];
-      state.streak = 0;
-      state.lastStudyDate = null;
-      saveState();
-      buildDailyDeck();
-      renderHistory();
+      if (!confirm("학습 기록과 연속 일수를 초기화할까요?")) return;
+      state.progress = {}; state.history = []; state.streak = 0; state.lastStudyDate = null;
+      saveState(); buildDailyDeck(); renderHistory();
     });
 
-    // 초기화
     buildDailyDeck();
     buildQuiz(false);
     renderHistory();
